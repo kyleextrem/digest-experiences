@@ -1,0 +1,49 @@
+import type { IdeaStatus, PopularitySignal } from './types';
+
+export function statusLabel(status: IdeaStatus): string {
+  switch (status) {
+    case 'exploring':
+      return 'Exploring';
+    case 'gaining_interest':
+      return 'Gaining interest';
+    case 'planning':
+      return 'Planning';
+    case 'announced':
+      return 'Announced';
+    case 'completed':
+      return 'Completed';
+    case 'archived':
+      return 'Archived';
+    default: {
+      const _exhaustive: never = status;
+      return _exhaustive;
+    }
+  }
+}
+
+export function popularityLabel(signal: PopularitySignal | undefined): string {
+  switch (signal) {
+    case 'high':
+      return 'High interest';
+    case 'growing':
+      return 'Growing interest';
+    case 'early':
+      return 'Early interest';
+    case 'new':
+    case undefined:
+      return 'Open for interest';
+    default: {
+      const _exhaustive: never = signal;
+      return _exhaustive;
+    }
+  }
+}
+
+export function formatExperienceDate(isoDate: string): string {
+  const date = new Date(`${isoDate}T12:00:00`);
+  return date.toLocaleDateString('en-AU', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  });
+}

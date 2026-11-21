@@ -76,7 +76,7 @@ Navigate using the menu or go directly to:
 
 **If the server isn't running:**
 ```bash
-cd /Users/kyleextrem/Desktop/newcastle-digest-experiences
+cd /Users/kyleextrem/Developer/newcastle-digest-experiences
 python3 -m http.server 8080
 ```
 

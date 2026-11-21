@@ -148,7 +148,7 @@ kill <PID>
 
 ### Restart the HTTP Server
 ```bash
-cd /Users/kyleextrem/Desktop/newcastle-digest-experiences
+cd /Users/kyleextrem/Developer/newcastle-digest-experiences
 python3 -m http.server 8080
 ```
 

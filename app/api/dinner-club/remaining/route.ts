@@ -9,10 +9,12 @@ export async function GET() {
   }
   const filterByFormula = encodeURIComponent("{Status} = 'paid'");
   const url = `https://api.airtable.com/v0/${BASE_ID}/${encodeURIComponent(TABLE)}?fields[]=Name&filterByFormula=${filterByFormula}`;
+  // Production Dinner Club uses api/dinner-club/remaining.js (Vercel).
+  // Keep the Next.js revalidate hint here for the legacy App Router copy.
   const res = await fetch(url, {
     headers: { Authorization: `Bearer ${TOKEN}` },
     next: { revalidate: 30 },
-  });
+  } as RequestInit);
   const data = await res.json();
   const count = data.records?.length ?? 0;
   const remaining = Math.max(0, CAP - count);

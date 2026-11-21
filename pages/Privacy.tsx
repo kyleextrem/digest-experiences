@@ -19,14 +19,17 @@ const Privacy: React.FC = () => {
           <section className="space-y-6">
             <h2 className="text-2xl font-serif italic text-brand-charcoal tracking-tight">Data Collection</h2>
             <p>
-              We collect your name, email address, and (optionally) your suburb when you join our waitlist. This information is used exclusively to notify you of upcoming Newcastle Digest Experiences.
+              When you join Newcastle Digest Experiences updates, we collect your first name, email address, selected activity interests and your consent to receive those updates. Signups are confirmed by email before interests are applied.
+            </p>
+            <p>
+              Dinner Club notify-list and quiz signups continue to use their existing systems (including HubSpot and Airtable) and remain separate from the Experiences waitlist unless you choose to join both.
             </p>
           </section>
 
           <section className="space-y-6">
             <h2 className="text-2xl font-serif italic text-brand-charcoal tracking-tight">Data Usage</h2>
             <p>
-              We do not sell, rent, or trade your personal information. Your email address is stored securely via our mailing list provider (Beehiiv) and is used only for the purpose for which you provided it.
+              We do not sell, rent, or trade your personal information. Experiences waitlist data is stored in our Experiences database and used to understand interest in activities and to notify you about relevant Newcastle Digest Experiences. Joining Experiences does not automatically subscribe you to the main Newcastle Digest newsletter.
             </p>
           </section>
 
@@ -45,7 +48,7 @@ const Privacy: React.FC = () => {
           </section>
 
           <section className="pt-16 border-t border-soft">
-            <p className="text-[10px] uppercase tracking-widest font-bold text-gray-300">Last updated: May 2024</p>
+            <p className="text-[10px] uppercase tracking-widest font-bold text-gray-300">Last updated: March 2026</p>
           </section>
         </div>
       </div>
