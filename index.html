@@ -4,75 +4,243 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Newcastle Digest Experiences</title>
-  <meta name="description" content="More reasons to get out there. Newcastle Digest Experiences brings locals together through dinners, clubs and activities — help shape what comes next.">
+  <meta name="description" content="More reasons to get out there. Newcastle Digest Experiences — dinners, clubs and activities around Newcastle. Help shape what comes next.">
   <meta property="og:title" content="Newcastle Digest Experiences">
-  <meta property="og:description" content="Dinners, clubs and local experiences from Newcastle Digest. Vote on ideas and join the waitlist.">
+  <meta property="og:description" content="Dinners, clubs and local experiences from Newcastle Digest. Tell us what you'd turn up for.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="/social-group.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: { serif: ['"Instrument Serif"', 'serif'], sans: ['Inter', 'sans-serif'] },
-          colors: { brand: { charcoal: '#0F0F0F', paper: '#FAFAF8', clay: '#F1EDE4', ink: '#1A1A1A', accent: '#EBE7DE' } },
-          letterSpacing: { tighter: '-0.04em', tightest: '-0.07em', widest: '0.25em' },
-          animation: { 'fade-in': 'fadeIn 0.8s ease-out forwards', 'slide-up': 'slideUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards', 'reveal': 'reveal 1.2s cubic-bezier(0.77, 0, 0.175, 1) forwards' },
+          fontFamily: {
+            display: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Manrope', 'system-ui', 'sans-serif'],
+            serif: ['Fraunces', 'Georgia', 'serif'],
+          },
+          colors: {
+            brand: {
+              night: '#0B1F2A',
+              ink: '#14212B',
+              foam: '#F5F7F6',
+              mist: '#E8EEEC',
+              tide: '#1A6B63',
+              'tide-deep': '#0F4F49',
+              sand: '#C9B89A',
+              mute: '#5C6B73',
+              line: 'rgba(11, 31, 42, 0.12)',
+              charcoal: '#0B1F2A',
+              paper: '#F5F7F6',
+              clay: '#E8EEEC',
+              accent: '#C9B89A',
+              coral: '#1A6B63',
+            }
+          },
+          letterSpacing: {
+            tighter: '-0.03em',
+            tightest: '-0.045em',
+            wide: '0.06em',
+            widest: '0.12em',
+          },
+          boxShadow: {
+            dock: '0 -8px 30px rgba(11, 31, 42, 0.14)',
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.55s ease-out forwards',
+            'slide-up': 'slideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+          },
           keyframes: {
             fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
-            slideUp: { '0%': { transform: 'translateY(20px)', opacity: '0' }, '100%': { transform: 'translateY(0)', opacity: '1' } },
-            reveal: { '0%': { transform: 'translateY(100%)' }, '100%': { transform: 'translateY(0)' } }
+            slideUp: {
+              '0%': { transform: 'translateY(12px)', opacity: '0' },
+              '100%': { transform: 'translateY(0)', opacity: '1' },
+            },
           }
         }
       }
     };
   </script>
   <style>
+    :root {
+      --night: #0B1F2A;
+      --ink: #14212B;
+      --foam: #F5F7F6;
+      --mist: #E8EEEC;
+      --tide: #1A6B63;
+      --sand: #C9B89A;
+      --mute: #5C6B73;
+      --line: rgba(11, 31, 42, 0.12);
+    }
+
     body {
-      background-color: #FAFAF8;
-      color: #0F0F0F;
+      background: var(--foam);
+      color: var(--ink);
+      font-family: Manrope, system-ui, sans-serif;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       scroll-behavior: smooth;
     }
-    
-    /* Reveal Animation Utility */
-    .reveal-container {
-      overflow: hidden;
-    }
-    .reveal-item {
-      animation: reveal 1.2s cubic-bezier(0.77, 0, 0.175, 1) forwards;
-    }
 
-    /* Custom Selection */
     ::selection {
-      background: #0F0F0F;
-      color: #FAFAF8;
+      background: var(--tide);
+      color: white;
     }
 
-    /* Minimal Scrollbar */
-    ::-webkit-scrollbar {
-      width: 4px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #FAFAF8;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #0F0F0F;
+    .font-display {
+      font-family: Fraunces, Georgia, serif;
+      font-optical-sizing: auto;
     }
 
     .serif-display {
-      font-family: 'Instrument Serif', serif;
+      font-family: Fraunces, Georgia, serif;
       font-style: italic;
+      font-optical-sizing: auto;
     }
 
     .text-balance {
       text-wrap: balance;
+    }
+
+    .border-soft {
+      border-color: var(--line);
+    }
+
+    .glass-panel {
+      background: rgba(245, 247, 246, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(11, 31, 42, 0.08);
+    }
+
+    .editorial-link {
+      position: relative;
+      text-decoration: none;
+    }
+
+    .editorial-link::after {
+      content: "";
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: currentColor;
+      transition: width 0.3s ease;
+    }
+
+    .editorial-link:hover::after {
+      width: 100%;
+    }
+
+    .btn-primary,
+    .btn-secondary,
+    .btn-on-dark,
+    .btn-ghost-on-dark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      padding: 0.85rem 1.35rem;
+      border-radius: 0.35rem;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--tide);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #0F4F49;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--night);
+      border: 1px solid rgba(11, 31, 42, 0.22);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--night);
+    }
+
+    .btn-on-dark {
+      background: white;
+      color: var(--night);
+    }
+
+    .btn-on-dark:hover {
+      background: var(--foam);
+    }
+
+    .btn-ghost-on-dark {
+      background: transparent;
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .btn-ghost-on-dark:hover {
+      border-color: white;
+    }
+
+    .field-input {
+      width: 100%;
+      border: 1px solid rgba(11, 31, 42, 0.16);
+      background: white;
+      padding: 0.8rem 0.95rem;
+      font-size: 0.95rem;
+      border-radius: 0.35rem;
+      transition: border-color 0.2s ease;
+    }
+
+    .field-input:focus {
+      outline: none;
+      border-color: var(--tide);
+    }
+
+    .label-caps {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--mute);
+    }
+
+    .section-kicker {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--tide);
+    }
+
+    .hero-scrim {
+      background:
+        linear-gradient(95deg, rgba(11, 31, 42, 0.7) 0%, rgba(11, 31, 42, 0.35) 45%, rgba(11, 31, 42, 0.15) 70%),
+        linear-gradient(to top, rgba(11, 31, 42, 0.55) 0%, transparent 45%);
+    }
+
+    .focus-ring:focus-visible {
+      outline: 2px solid var(--tide);
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
     }
   </style>
   <link rel="stylesheet" href="/index.css">

@@ -53,18 +53,18 @@ const ManageInterests: React.FC = () => {
 
   if (status === 'loading') {
     return (
-      <div className="pb-32 px-6 pt-24 max-w-3xl mx-auto">
-        <p className="text-gray-400 font-light">Loading your interests…</p>
+      <div className="pb-28 px-5 sm:px-6 pt-10 max-w-3xl mx-auto">
+        <p className="text-brand-mute">Loading your interests…</p>
       </div>
     );
   }
 
   if (status === 'error' && ideas.length === 0) {
     return (
-      <div className="pb-32 px-6 pt-24 max-w-3xl mx-auto space-y-6">
-        <h1 className="text-4xl font-serif">Link issue</h1>
-        <p className="text-gray-500">{message}</p>
-        <Link to="/get-involved" className="underline text-sm">
+      <div className="pb-28 px-5 sm:px-6 pt-10 max-w-3xl mx-auto space-y-6">
+        <h1 className="font-display text-4xl text-brand-night">Link issue</h1>
+        <p className="text-brand-mute">{message}</p>
+        <Link to="/get-involved" className="btn-secondary w-fit">
           Request a new confirmation email
         </Link>
       </div>
@@ -72,28 +72,28 @@ const ManageInterests: React.FC = () => {
   }
 
   return (
-    <div className="pb-32 px-6">
-      <div className="max-w-7xl mx-auto pt-8 md:pt-16">
+    <div className="pb-28 px-5 sm:px-6">
+      <div className="max-w-7xl mx-auto pt-4 md:pt-8">
         <header className="max-w-2xl mb-12 space-y-4">
-          <h1 className="text-5xl font-serif tracking-tight">
+          <p className="section-kicker">Manage interests</p>
+          <h1 className="font-display text-5xl text-brand-night tracking-tight">
             {firstName ? `Hi ${firstName},` : 'Manage interests'}
           </h1>
-          <p className="text-gray-500 font-light text-lg">
-            Update the experiences you would consider joining. Saving uses your secure link once, then it
-            expires.
+          <p className="text-brand-mute text-lg leading-relaxed">
+            Update what you would turn up for, then save. This link works once.
           </p>
         </header>
 
         {status === 'saved' ? (
-          <div className="max-w-xl space-y-6 border border-soft p-8 bg-brand-clay/30">
-            <p className="text-2xl font-serif italic">{message}</p>
-            <Link to="/explore" className="text-[10px] uppercase tracking-widest font-black editorial-link">
+          <div className="max-w-xl space-y-6 border border-brand-line bg-brand-mist/50 p-8">
+            <p className="font-display text-2xl italic text-brand-night">{message}</p>
+            <Link to="/explore" className="btn-primary w-fit">
               Back to explore
             </Link>
           </div>
         ) : (
           <>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-10">
               {ideas.map((idea) => (
                 <IdeaCard
                   key={idea.id}
@@ -112,7 +112,7 @@ const ManageInterests: React.FC = () => {
               type="button"
               onClick={handleSave}
               disabled={status === 'saving'}
-              className="bg-brand-charcoal text-white px-8 py-4 rounded-full text-[10px] uppercase tracking-widest font-black disabled:opacity-60"
+              className="btn-primary disabled:opacity-60"
             >
               {status === 'saving' ? 'Saving…' : 'Save interests'}
             </button>

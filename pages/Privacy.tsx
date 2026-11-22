@@ -1,54 +1,52 @@
-
 import React from 'react';
 
 const Privacy: React.FC = () => {
   return (
-    <div className="pb-32 px-6">
-      <div className="max-w-3xl mx-auto">
-        <header className="pt-24 md:pt-40 mb-32">
-          <div className="flex items-center space-x-3 mb-10 overflow-hidden">
-            <span className="h-[1px] w-12 bg-gray-200"></span>
-            <span className="text-[10px] uppercase tracking-widest font-black text-gray-400">Legal</span>
-          </div>
-          <h1 className="text-6xl md:text-8xl font-serif tracking-tightest leading-[0.8] mb-12 text-brand-charcoal">
-            Privacy <br /><span className="serif-display text-gray-300 italic">Policy.</span>
-          </h1>
+    <div className="pb-28 px-5 sm:px-6">
+      <div className="max-w-3xl mx-auto pt-4 md:pt-8">
+        <header className="mb-12 md:mb-16 space-y-5">
+          <p className="section-kicker">Legal</p>
+          <h1 className="font-display text-5xl md:text-6xl text-brand-night tracking-tight">Privacy policy</h1>
         </header>
 
-        <div className="prose prose-gray max-w-none space-y-16 text-gray-500 font-light text-lg leading-relaxed">
-          <section className="space-y-6">
-            <h2 className="text-2xl font-serif italic text-brand-charcoal tracking-tight">Data Collection</h2>
+        <div className="space-y-12 text-brand-mute text-lg leading-relaxed">
+          <section className="space-y-4">
+            <h2 className="font-display text-2xl text-brand-night">Data collection</h2>
             <p>
-              When you join Newcastle Digest Experiences updates, we collect your first name, email address, selected activity interests and your consent to receive those updates. Signups are confirmed by email before interests are applied.
+              When you join Newcastle Digest Experiences updates, we collect your first name, email address,
+              selected activity interests and your consent to receive those updates. Signups are confirmed by
+              email before interests are applied.
             </p>
             <p>
-              Dinner Club notify-list and quiz signups continue to use their existing systems (including HubSpot and Airtable) and remain separate from the Experiences waitlist unless you choose to join both.
-            </p>
-          </section>
-
-          <section className="space-y-6">
-            <h2 className="text-2xl font-serif italic text-brand-charcoal tracking-tight">Data Usage</h2>
-            <p>
-              We do not sell, rent, or trade your personal information. Experiences waitlist data is stored in our Experiences database and used to understand interest in activities and to notify you about relevant Newcastle Digest Experiences. Joining Experiences does not automatically subscribe you to the main Newcastle Digest newsletter.
+              Dinner Club notify-list and quiz signups continue to use their existing systems (including HubSpot
+              and Airtable) and remain separate from the Experiences waitlist unless you choose to join both.
             </p>
           </section>
 
-          <section className="space-y-6">
-            <h2 className="text-2xl font-serif italic text-brand-charcoal tracking-tight">Event Matching</h2>
+          <section className="space-y-4">
+            <h2 className="font-display text-2xl text-brand-night">Data usage</h2>
             <p>
-              Matching questions asked for Dinner Club events are used only to curate seating charts. This data is not stored in our general marketing database and is deleted after the event concludes.
+              We do not sell, rent, or trade your personal information. Experiences waitlist data is stored in
+              our Experiences database and used to understand interest in activities and to notify you about
+              relevant Newcastle Digest Experiences. Joining Experiences does not automatically subscribe you to
+              the main Newcastle Digest newsletter.
             </p>
           </section>
 
-          <section className="space-y-6">
-            <h2 className="text-2xl font-serif italic text-brand-charcoal tracking-tight">Third Parties</h2>
+          <section className="space-y-4">
+            <h2 className="font-display text-2xl text-brand-night">Event matching</h2>
             <p>
-              We use Humanitix for ticket processing. Their privacy policy applies to information provided during the checkout process.
+              Matching questions for Dinner Club are used only to seat people at the table. That data is not
+              kept in our general marketing database and is deleted after the event.
             </p>
           </section>
 
-          <section className="pt-16 border-t border-soft">
-            <p className="text-[10px] uppercase tracking-widest font-bold text-gray-300">Last updated: March 2026</p>
+          <section className="space-y-4">
+            <h2 className="font-display text-2xl text-brand-night">Third parties</h2>
+            <p>
+              We use Humanitix for ticket processing. Their privacy policy applies to information provided
+              during the checkout process.
+            </p>
           </section>
         </div>
       </div>

@@ -26,7 +26,7 @@ export default async function handler(req, res) {
           .eq('is_published', true)
           .neq('status', 'archived')
           .order('sort_order', { ascending: true }),
-        supabase.from('public_idea_interest_signals').select('idea_id, popularity, interest_count'),
+        supabase.rpc('public_idea_interest_signals'),
         supabase.from('experience_categories').select('id, slug, name, sort_order').order('sort_order'),
       ]);
 

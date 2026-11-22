@@ -7,6 +7,7 @@ import Dinners from './pages/Dinners';
 import Events from './pages/Events';
 import Explore from './pages/Explore';
 import Past from './pages/Past';
+import PastRecap from './pages/PastRecap';
 import Partner from './pages/Partner';
 import GetInvolved from './pages/GetInvolved';
 import ConfirmInterest from './pages/ConfirmInterest';
@@ -27,6 +28,7 @@ const App: React.FC = () => {
           <Route path="/" element={<Home />} />
           <Route path="/explore" element={<Explore />} />
           <Route path="/past" element={<Past />} />
+          <Route path="/past/:slug" element={<PastRecap />} />
           <Route path="/partner" element={<Partner />} />
           <Route path="/get-involved" element={<GetInvolved />} />
           <Route path="/confirm-interest" element={<ConfirmInterest />} />

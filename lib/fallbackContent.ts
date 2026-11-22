@@ -1,4 +1,5 @@
 import type { ExperienceIdea, PastExperience } from './types';
+import { listPastRecaps, recapToListItem } from './pastRecaps';
 
 /** Used only when the ideas API is unavailable (local preview before Supabase is wired). */
 export const FALLBACK_IDEAS: ExperienceIdea[] = [
@@ -7,7 +8,7 @@ export const FALLBACK_IDEAS: ExperienceIdea[] = [
     slug: 'dinner-club',
     name: 'Dinner Club',
     short_description:
-      'Small-table dinners at local venues — conversation first, no awkward icebreakers required.',
+      'Small-table dinners at local venues. Conversation first — most people come alone.',
     status: 'gaining_interest',
     icon_key: 'utensils',
     popularity: 'early',
@@ -105,35 +106,4 @@ export const FALLBACK_IDEAS: ExperienceIdea[] = [
   },
 ];
 
-export const FALLBACK_PAST: PastExperience[] = [
-  {
-    id: 'p1',
-    slug: 'beachside-pilates-2026',
-    title: 'Beachside Pilates',
-    occurred_on: '2026-01-17',
-    venue: 'Dixon Park, Newcastle',
-    summary:
-      'An outdoor Pilates session by the beach — movement, sea air and a simple reason to get outside.',
-    ticket_note: 'Tickets were approximately $30–$35.',
-  },
-  {
-    id: 'p2',
-    slug: 'dinner-club-april-9-2026',
-    title: 'Dinner Club',
-    occurred_on: '2026-04-09',
-    venue: 'Parry St Garage, Newcastle',
-    summary: 'A curated social dinner bringing locals together over a shared table.',
-    attendee_note: 'Approximately 30 seats.',
-    image_url: '/venue/venue-dining.png',
-  },
-  {
-    id: 'p3',
-    slug: 'trivia-night-modus-2026',
-    title: 'Newcastle Digest Trivia Night',
-    occurred_on: '2026-07-30',
-    venue: 'Modus Merewether',
-    summary:
-      'A community trivia night organised by Newcastle Digest — tables full, questions flying, locals mixing.',
-    attendee_note: 'Approximately 35 attendees.',
-  },
-];
+export const FALLBACK_PAST: PastExperience[] = listPastRecaps().map(recapToListItem);

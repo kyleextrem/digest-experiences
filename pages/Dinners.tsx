@@ -21,41 +21,36 @@ const Dinners: React.FC = () => {
   }, []);
 
   return (
-    <div className="pb-32 px-6">
+    <div className="pb-28 px-5 sm:px-6">
       <div className="max-w-7xl mx-auto">
-        <header className="pt-20 md:pt-32 mb-24">
-          <div className="grid md:grid-cols-12 gap-12 items-end mb-16">
-            <div className="md:col-span-7">
-              <div className="flex items-center space-x-3 mb-8 overflow-hidden">
-                <span className="h-[1px] w-12 bg-gray-200" />
-                <span className="text-[10px] uppercase tracking-widest font-black text-gray-400">Experiences</span>
-              </div>
-              <h1 className="text-7xl md:text-[120px] font-serif tracking-tightest leading-[0.85] mb-8 text-brand-charcoal">
-                The <br /><span className="serif-display text-gray-300 italic">Dinner Club</span>
+        <header className="pt-4 md:pt-8 mb-16 md:mb-20">
+          <div className="grid md:grid-cols-12 gap-10 md:gap-12 items-center">
+            <div className="md:col-span-7 space-y-6">
+              <p className="section-kicker">Dinner Club</p>
+              <h1 className="font-display text-5xl md:text-6xl lg:text-7xl text-brand-night tracking-tight leading-[0.95]">
+                The Dinner Club
               </h1>
-              <p className="text-xl md:text-2xl text-gray-500 leading-tight font-light max-w-lg text-balance">
+              <p className="text-xl text-brand-mute leading-relaxed max-w-lg">
                 Nothing locked in yet. Be the first to know when we announce the next one.
               </p>
-              <p className="text-base text-gray-500 font-light max-w-lg text-balance mt-6">
-                We are between event drops right now. Join the notify list below and we will send details as soon as the next Dinner Club or experience is announced.
+              <p className="text-base text-brand-mute leading-relaxed max-w-lg">
+                We are between event drops right now. Join the notify list below and we will send details as
+                soon as the next Dinner Club is announced.
               </p>
-              <a
-                href="#notify-list"
-                className="inline-flex items-center mt-8 bg-brand-charcoal text-white px-8 py-5 rounded-full text-xs uppercase tracking-widest font-bold hover:scale-105 transition-transform active:scale-95 shadow-lg shadow-black/5"
-              >
+              <a href="#notify-list" className="btn-primary">
                 Get notified
-                <ArrowRight size={14} className="ml-3" />
+                <ArrowRight size={14} />
               </a>
             </div>
             <div className="md:col-span-5 relative">
-              <div className="aspect-[4/3] overflow-hidden bg-brand-clay/20 relative glass-panel border border-soft shadow-2xl shadow-black/[0.02]">
+              <div className="aspect-[4/3] overflow-hidden border border-brand-line relative">
                 <img
-                  src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&q=80&w=1000"
-                  alt="Dinner Club Setting"
-                  className="w-full h-full object-cover grayscale-[0.2] contrast-[1.05]"
+                  src="/venue/venue-dining.png"
+                  alt="Dinner Club venue atmosphere"
+                  className="w-full h-full object-cover"
                 />
-                <div className="absolute bottom-6 right-6 bg-brand-paper/90 backdrop-blur px-4 py-2 border border-soft">
-                  <span className="text-[9px] uppercase tracking-widest font-black text-brand-charcoal">No Upcoming Dates</span>
+                <div className="absolute bottom-5 left-5 bg-white/90 border border-brand-line px-3 py-1.5 text-sm font-semibold text-brand-night">
+                  No upcoming dates
                 </div>
               </div>
             </div>

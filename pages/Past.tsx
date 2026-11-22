@@ -1,20 +1,22 @@
 import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import PastExperienceCard from '../components/experiences/PastExperienceCard';
+import DocumentMeta from '../components/DocumentMeta';
 import { fetchPastExperiences } from '../lib/api';
-import { FALLBACK_PAST } from '../lib/fallbackContent';
+import { mergePastExperiences } from '../lib/pastRecaps';
 import type { PastExperience } from '../lib/types';
 
 const Past: React.FC = () => {
-  const [experiences, setExperiences] = useState<PastExperience[]>([]);
+  const [experiences, setExperiences] = useState<PastExperience[]>(() => mergePastExperiences([]));
 
   useEffect(() => {
     let cancelled = false;
     (async () => {
       try {
         const data = await fetchPastExperiences();
-        if (!cancelled) setExperiences(data.experiences);
+        if (!cancelled) setExperiences(mergePastExperiences(data.experiences));
       } catch {
-        if (!cancelled) setExperiences(FALLBACK_PAST);
+        if (!cancelled) setExperiences(mergePastExperiences([]));
       }
     })();
     return () => {
@@ -22,31 +24,43 @@ const Past: React.FC = () => {
     };
   }, []);
 
-  const sorted = [...experiences].sort(
-    (a, b) => new Date(b.occurred_on).getTime() - new Date(a.occurred_on).getTime()
-  );
-
   return (
-    <div className="pb-32 px-6">
-      <div className="max-w-7xl mx-auto">
-        <header className="pt-8 md:pt-16 mb-16 max-w-3xl">
-          <div className="flex items-center space-x-3 mb-8">
-            <span className="h-[1px] w-12 bg-gray-200" />
-            <span className="text-[10px] uppercase tracking-widest font-black text-gray-400">Archive</span>
-          </div>
-          <h1 className="text-5xl md:text-7xl font-serif tracking-tightest leading-[0.9] mb-8">
-            Past <span className="serif-display text-gray-300">experiences</span>
-          </h1>
-          <p className="text-xl text-gray-500 font-light leading-relaxed">
-            A growing record of Newcastle Digest nights and sessions that already happened — proof we are
-            doing this in real life, not just talking about it.
-          </p>
-        </header>
+    <div className="pb-28">
+      <DocumentMeta
+        title="Past experiences | Newcastle Digest Experiences"
+        description="Dinner Club, trivia and Pilates — short recaps of nights Newcastle Digest has already put on."
+        canonicalPath="/past"
+        type="website"
+      />
 
-        <div className="space-y-8">
-          {sorted.map((experience, index) => (
-            <PastExperienceCard key={experience.id} experience={experience} featured={index === 0} />
-          ))}
+      <section className="px-5 sm:px-6 pt-4 md:pt-8 pb-12 border-b border-brand-line">
+        <div className="max-w-3xl">
+          <p className="section-kicker mb-4">Past</p>
+          <h1 className="font-display text-5xl md:text-6xl text-brand-night tracking-tight leading-[1.02] mb-5">
+            Already happened.
+          </h1>
+          <p className="text-lg text-brand-mute leading-relaxed max-w-2xl">
+            Dinner Club at Parry St Garage, trivia at Modus Merewether, Pilates at Dixon Park. Here's what
+            we've put on so far — click through for the full recap.
+          </p>
+        </div>
+      </section>
+
+      <div className="px-5 sm:px-6 max-w-7xl mx-auto pt-10 md:pt-14 space-y-6 md:space-y-8">
+        {experiences.map((experience, index) => (
+          <PastExperienceCard key={experience.id || experience.slug} experience={experience} featured={index === 0} />
+        ))}
+      </div>
+
+      <div className="px-5 sm:px-6 max-w-7xl mx-auto mt-16 md:mt-20">
+        <div className="border border-brand-line bg-brand-mist/50 p-8 md:p-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+          <div className="space-y-2 max-w-lg">
+            <h2 className="font-display text-3xl text-brand-night tracking-tight">What should we do next?</h2>
+            <p className="text-brand-mute">Pick the ideas you would turn up for.</p>
+          </div>
+          <Link to="/explore" className="btn-primary w-fit">
+            See the ideas
+          </Link>
         </div>
       </div>
     </div>

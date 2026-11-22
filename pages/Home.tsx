@@ -1,17 +1,21 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import PastExperienceCard from '../components/experiences/PastExperienceCard';
 import IdeaCard from '../components/experiences/IdeaCard';
 import InterestRegisterForm from '../components/experiences/InterestRegisterForm';
+import SelectionTray from '../components/experiences/SelectionTray';
 import { fetchIdeas, fetchPastExperiences } from '../lib/api';
-import { FALLBACK_IDEAS, FALLBACK_PAST } from '../lib/fallbackContent';
+import { FALLBACK_IDEAS } from '../lib/fallbackContent';
+import { mergePastExperiences } from '../lib/pastRecaps';
 import type { ExperienceIdea, PastExperience } from '../lib/types';
 
 const Home: React.FC = () => {
   const [ideas, setIdeas] = useState<ExperienceIdea[]>([]);
   const [past, setPast] = useState<PastExperience[]>([]);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const voteRef = useRef<HTMLDivElement>(null);
+  const registerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -19,13 +23,13 @@ const Home: React.FC = () => {
       try {
         const [ideasData, pastData] = await Promise.all([fetchIdeas(), fetchPastExperiences()]);
         if (!cancelled) {
-          setIdeas(ideasData.ideas.slice(0, 6));
-          setPast(pastData.experiences);
+          setIdeas(ideasData.ideas);
+          setPast(mergePastExperiences(pastData.experiences));
         }
       } catch {
         if (!cancelled) {
-          setIdeas(FALLBACK_IDEAS.slice(0, 6));
-          setPast(FALLBACK_PAST);
+          setIdeas(FALLBACK_IDEAS);
+          setPast(mergePastExperiences([]));
         }
       }
     })();
@@ -35,183 +39,171 @@ const Home: React.FC = () => {
   }, []);
 
   const selectedIdeas = ideas.filter((idea) => selectedIds.includes(idea.id));
+  const voteIdeas = ideas.slice(0, 6);
+
+  const toggleIdea = (id: string) => {
+    setSelectedIds((current) =>
+      current.includes(id) ? current.filter((item) => item !== id) : [...current, id]
+    );
+  };
 
   return (
-    <div className="pb-32 overflow-x-hidden">
-      <section className="pt-12 md:pt-24 px-6 max-w-7xl mx-auto pb-20 md:pb-28">
-        <div className="max-w-4xl">
-          <div className="flex items-center space-x-3 mb-10">
-            <span className="h-[1px] w-12 bg-gray-200" />
-            <span className="text-[10px] uppercase tracking-widest font-black text-gray-400">
-              Newcastle Digest Experiences
-            </span>
-          </div>
-          <h1 className="text-6xl sm:text-7xl md:text-[110px] font-serif leading-[0.88] tracking-tightest mb-10 text-brand-charcoal">
-            More reasons to <span className="serif-display text-gray-300">get out there.</span>
-          </h1>
-          <p className="text-xl md:text-2xl text-gray-500 max-w-2xl leading-relaxed font-light text-balance mb-12">
-            We are bringing Newcastle together through dinners, activities, clubs and experiences worth
-            leaving the house for. Help shape what comes next.
+    <div className="overflow-x-hidden pb-28">
+      <section className="relative min-h-[88svh] md:min-h-[92svh] flex items-end overflow-hidden">
+        <img
+          src="/social-group.jpg"
+          alt="Locals at a Newcastle Digest experience"
+          className="absolute inset-0 w-full h-full object-cover object-[center_78%]"
+        />
+        <div className="absolute inset-0 hero-scrim" />
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-6 pt-28 pb-14 md:pb-16">
+          <p className="text-sm font-semibold tracking-wide text-brand-sand mb-4">
+            Newcastle Digest Experiences
           </p>
-          <div className="flex flex-wrap gap-4">
-            <Link
-              to="/explore"
-              className="bg-brand-charcoal text-white px-8 py-5 rounded-full text-xs uppercase tracking-widest font-bold hover:scale-105 transition-transform active:scale-95 flex items-center shadow-lg shadow-black/5"
+          <h1 className="font-display text-5xl sm:text-6xl md:text-7xl text-white tracking-tight leading-[1.02] max-w-3xl text-balance">
+            More reasons to get out there.
+          </h1>
+          <p className="mt-5 text-lg md:text-xl text-white/85 max-w-lg leading-relaxed">
+            Dinners, clubs and activities around Newcastle. Tell us what you'd turn up for.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <button
+              type="button"
+              className="btn-on-dark"
+              onClick={() => voteRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
             >
-              Explore ideas
-              <ArrowRight size={14} className="ml-3" />
-            </Link>
-            <Link
-              to="/get-involved"
-              className="border border-soft px-8 py-5 rounded-full text-xs uppercase tracking-widest font-bold hover:bg-brand-clay transition-colors"
-            >
+              See the ideas
+              <ArrowRight size={14} />
+            </button>
+            <Link to="/get-involved" className="btn-ghost-on-dark">
               Join the waitlist
             </Link>
           </div>
         </div>
       </section>
 
-      <section className="py-20 md:py-28 px-6 bg-brand-clay/25">
-        <div className="max-w-7xl mx-auto grid md:grid-cols-12 gap-12 md:gap-16 items-start">
-          <div className="md:col-span-5 space-y-6">
-            <span className="text-[10px] uppercase tracking-[0.25em] font-black text-gray-400 block">
-              What we are building
-            </span>
-            <h2 className="text-4xl md:text-5xl font-serif tracking-tight leading-tight">
-              Real-world community, hosted by a local media brand you already know.
+      <section className="px-5 sm:px-6 py-16 md:py-24 border-b border-brand-line">
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-16">
+          <div className="lg:col-span-5">
+            <h2 className="font-display text-4xl md:text-5xl text-brand-night tracking-tight leading-[1.08]">
+              We have already started.
             </h2>
           </div>
-          <div className="md:col-span-7 space-y-6 text-gray-500 font-light text-lg leading-relaxed">
+          <div className="lg:col-span-7 space-y-5 text-lg text-brand-mute leading-relaxed">
             <p>
-              Newcastle Digest already reaches thousands of locals each week. Experiences is how we turn
-              that into more reasons to meet in person — dinners, social sport, workshops, outdoor sessions
-              and gatherings developed with people and places around Newcastle.
+              Newcastle Digest has hosted Dinner Club at Parry St Garage, trivia at Modus Merewether, and
+              beachside Pilates at Dixon Park. Experiences is how we keep that going — and figure out what
+              comes next.
             </p>
             <p>
-              Nothing here pretends to be a finished calendar. We have already run a few nights that worked.
-              Now we want your input on what should come next.
+              Some ideas will stick. Some won't. Your interest helps us decide where to put the energy.
             </p>
           </div>
         </div>
       </section>
 
-      <section className="py-20 md:py-28 px-6 max-w-7xl mx-auto">
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
-          <div className="max-w-xl space-y-4">
-            <span className="text-[10px] uppercase tracking-widest font-black text-gray-400 block">
-              Already happened
-            </span>
-            <h2 className="text-4xl md:text-5xl font-serif tracking-tight">We have made a start.</h2>
-          </div>
-          <Link
-            to="/past"
-            className="text-[10px] uppercase tracking-widest font-black editorial-link w-fit"
-          >
-            See past experiences
-          </Link>
-        </div>
-        <div className="space-y-6">
-          {past.slice(0, 2).map((experience, index) => (
-            <PastExperienceCard key={experience.id} experience={experience} featured={index === 0} />
-          ))}
-        </div>
-      </section>
-
-      <section className="py-20 md:py-28 px-6 bg-brand-paper border-y border-soft">
+      <section ref={voteRef} className="scroll-mt-28 px-5 sm:px-6 py-16 md:py-24">
         <div className="max-w-7xl mx-auto">
-          <div className="max-w-2xl mb-12 space-y-4">
-            <span className="text-[10px] uppercase tracking-widest font-black text-gray-400 block">
-              Vote with your interest
-            </span>
-            <h2 className="text-4xl md:text-5xl font-serif tracking-tight">
-              Which of these would you show up for?
+          <div className="max-w-2xl mb-10 space-y-4">
+            <p className="section-kicker">Next up</p>
+            <h2 className="font-display text-4xl md:text-5xl text-brand-night tracking-tight">
+              What should we do next?
             </h2>
-            <p className="text-gray-500 font-light text-lg leading-relaxed">
-              Tap a few ideas below, then register. Existing subscribers get a secure email link to update
-              their choices — we do not overwrite anyone just because an email was typed in.
+            <p className="text-lg text-brand-mute leading-relaxed">
+              We've got a few ideas. Tell us which ones you'd actually turn up for, then join the list.
             </p>
           </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5 mb-10">
-            {ideas.map((idea) => (
+          <div className="grid sm:grid-cols-2 gap-4 md:gap-5">
+            {voteIdeas.map((idea, index) => (
               <IdeaCard
                 key={idea.id}
                 idea={idea}
                 selected={selectedIds.includes(idea.id)}
-                onToggle={(id) =>
-                  setSelectedIds((current) =>
-                    current.includes(id) ? current.filter((item) => item !== id) : [...current, id]
-                  )
-                }
+                onToggle={toggleIdea}
+                featured={index === 0}
               />
             ))}
           </div>
-          <div className="flex flex-wrap gap-4 mb-12">
-            <Link
-              to="/explore"
-              className="inline-flex items-center text-[10px] uppercase tracking-widest font-black editorial-link"
-            >
+          <div className="mt-8">
+            <Link to="/explore" className="btn-secondary">
               See all ideas
-              <ArrowRight size={14} className="ml-2" />
+              <ArrowRight size={14} />
             </Link>
           </div>
-          <div className="max-w-3xl">
-            <InterestRegisterForm selectedIdeas={selectedIdeas} />
+        </div>
+      </section>
+
+      <section className="px-5 sm:px-6 py-16 md:py-20 bg-brand-night text-white">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
+            <div className="max-w-xl space-y-3">
+              <p className="text-sm text-brand-sand">Already happened</p>
+              <h2 className="font-display text-4xl md:text-5xl tracking-tight">
+                Three nights that made it off the page.
+              </h2>
+            </div>
+            <Link to="/past" className="btn-ghost-on-dark w-fit">
+              Past experiences
+            </Link>
+          </div>
+          <div className="space-y-5">
+            {past.slice(0, 3).map((experience, index) => (
+              <PastExperienceCard key={experience.id} experience={experience} featured={index === 0} />
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="py-20 md:py-28 px-6 max-w-7xl mx-auto grid md:grid-cols-2 gap-12 md:gap-20">
-        <div className="space-y-6">
-          <span className="text-[10px] uppercase tracking-widest font-black text-gray-400 block">
-            Dinner Club
-          </span>
-          <h2 className="text-4xl font-serif tracking-tight">Our first recurring format.</h2>
-          <p className="text-gray-500 font-light leading-relaxed">
-            Dinner Club is already underway as its own experience — notify list, past night at Parry St
-            Garage, and booking flow intact. Join that waitlist if dinners are your thing.
-          </p>
-          <Link
-            to="/dinners"
-            className="inline-flex items-center bg-brand-charcoal text-white px-7 py-4 rounded-full text-[10px] uppercase tracking-widest font-black"
-          >
-            Dinner Club
-            <ArrowRight size={14} className="ml-2" />
-          </Link>
-        </div>
-        <div className="space-y-6">
-          <span className="text-[10px] uppercase tracking-widest font-black text-gray-400 block">
-            Partner with us
-          </span>
-          <h2 className="text-4xl font-serif tracking-tight">Run something with Newcastle Digest.</h2>
-          <p className="text-gray-500 font-light leading-relaxed">
-            Hosts, instructors, venues, clubs and sponsors — if you already bring people together, we would
-            like to hear from you.
-          </p>
-          <Link
-            to="/partner"
-            className="inline-flex items-center border border-brand-charcoal px-7 py-4 rounded-full text-[10px] uppercase tracking-widest font-black hover:bg-brand-charcoal hover:text-white transition-colors"
-          >
-            Partner with us
-          </Link>
+      <section ref={registerRef} className="scroll-mt-28 px-5 sm:px-6 py-16 md:py-24">
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <div className="lg:col-span-5 space-y-4">
+            <p className="section-kicker">Waitlist</p>
+            <h2 className="font-display text-4xl md:text-5xl text-brand-night tracking-tight">
+              Stay in the loop.
+            </h2>
+            <p className="text-lg text-brand-mute leading-relaxed">
+              Get a note when we lock in the next dinner, club or activity. Prefer Dinner Club only? That list
+              is separate.
+            </p>
+            <Link to="/dinners" className="inline-flex text-brand-tide font-semibold editorial-link">
+              Dinner Club notify list
+            </Link>
+          </div>
+          <div className="lg:col-span-7">
+            <InterestRegisterForm
+              selectedIdeas={selectedIdeas}
+              onClearSelection={() => setSelectedIds([])}
+            />
+          </div>
         </div>
       </section>
 
-      <section className="px-6 pb-8">
-        <div className="max-w-7xl mx-auto border-t border-soft pt-12 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-          <p className="text-gray-400 font-light max-w-xl">
-            Want the broader local news brief too? The main Newcastle Digest newsletter is separate — and
-            signing up here does not automatically add you there.
-          </p>
-          <a
-            href="https://newcastledigest.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[10px] uppercase tracking-widest font-black editorial-link w-fit"
-          >
-            Visit Newcastle Digest
-          </a>
+      <section className="px-5 sm:px-6 pb-16">
+        <div className="max-w-7xl mx-auto border border-brand-line bg-brand-mist/50 p-8 md:p-12 grid md:grid-cols-2 gap-8 items-center">
+          <div className="space-y-4">
+            <p className="section-kicker">Partner</p>
+            <h2 className="font-display text-3xl md:text-4xl text-brand-night tracking-tight">
+              Run something with us.
+            </h2>
+            <p className="text-brand-mute leading-relaxed">
+              Hosts, instructors, venues, clubs — if you put something on already, or have an idea, get in
+              touch.
+            </p>
+          </div>
+          <div className="md:justify-self-end">
+            <Link to="/partner" className="btn-primary">
+              Partner with us
+              <ArrowRight size={14} />
+            </Link>
+          </div>
         </div>
       </section>
+
+      <SelectionTray
+        selectedIdeas={selectedIdeas}
+        onRemove={toggleIdea}
+        onContinue={() => registerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+      />
     </div>
   );
 };

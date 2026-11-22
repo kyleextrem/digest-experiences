@@ -21,6 +21,11 @@ export async function fetchPastExperiences(): Promise<{ experiences: PastExperie
   return parseJson(response);
 }
 
+export async function fetchPastExperience(slug: string): Promise<{ experience: PastExperience }> {
+  const response = await fetch(`/api/experiences/past?slug=${encodeURIComponent(slug)}`);
+  return parseJson(response);
+}
+
 export async function registerInterests(payload: RegisterPayload) {
   const response = await fetch('/api/experiences/register', {
     method: 'POST',

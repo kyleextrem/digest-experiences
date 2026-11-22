@@ -2,42 +2,28 @@ tailwind.config = {
   theme: {
     extend: {
       fontFamily: {
-        serif: ['"Instrument Serif"', 'serif'],
-        sans: ['Inter', 'sans-serif'],
+        display: ['Fraunces', 'Georgia', 'serif'],
+        sans: ['Manrope', 'system-ui', 'sans-serif'],
+        serif: ['Fraunces', 'Georgia', 'serif'],
       },
       colors: {
         brand: {
-          charcoal: '#0F0F0F',
-          paper: '#FAFAF8',
-          clay: '#F1EDE4',
-          ink: '#1A1A1A',
-          accent: '#EBE7DE',
-        }
-      },
-      letterSpacing: {
-        tighter: '-0.04em',
-        tightest: '-0.07em',
-        widest: '0.25em',
-      },
-      animation: {
-        'fade-in': 'fadeIn 0.8s ease-out forwards',
-        'slide-up': 'slideUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards',
-        'reveal': 'reveal 1.2s cubic-bezier(0.77, 0, 0.175, 1) forwards',
-      },
-      keyframes: {
-        fadeIn: {
-          '0%': { opacity: '0' },
-          '100%': { opacity: '1' },
+          night: '#0B1F2A',
+          ink: '#14212B',
+          foam: '#F3F6F8',
+          mist: '#E4EEF0',
+          tide: '#1A6B63',
+          'tide-deep': '#0F4F49',
+          coral: '#E4572E',
+          sand: '#D8C3A5',
+          mute: '#5A6A75',
+          line: 'rgba(11, 31, 42, 0.10)',
+          charcoal: '#0B1F2A',
+          paper: '#F3F6F8',
+          clay: '#E4EEF0',
+          accent: '#D8C3A5',
         },
-        slideUp: {
-          '0%': { transform: 'translateY(20px)', opacity: '0' },
-          '100%': { transform: 'translateY(0)', opacity: '1' },
-        },
-        reveal: {
-          '0%': { transform: 'translateY(100%)' },
-          '100%': { transform: 'translateY(0)' },
-        }
-      }
-    }
-  }
+      },
+    },
+  },
 };

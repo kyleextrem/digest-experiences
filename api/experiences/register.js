@@ -80,15 +80,15 @@ export default async function handler(req, res) {
     const rawToken = generateOpaqueToken();
     const tokenHash = hashToken(rawToken);
 
-    const { error: insertError } = await supabase.from('registration_requests').insert({
-      email,
-      first_name: firstName,
-      marketing_consent: marketingConsent,
-      consent_version: 'experiences-v1',
-      intent,
-      idea_ids: ideaIds,
-      token_hash: tokenHash,
-      expires_at: tokenExpiry(24),
+    const { error: insertError } = await supabase.rpc('create_registration_request', {
+      p_email: email,
+      p_first_name: firstName,
+      p_marketing_consent: marketingConsent,
+      p_consent_version: 'experiences-v1',
+      p_intent: intent,
+      p_idea_ids: ideaIds,
+      p_token_hash: tokenHash,
+      p_expires_at: tokenExpiry(24),
     });
 
     if (insertError) throw insertError;

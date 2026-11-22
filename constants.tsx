@@ -15,37 +15,44 @@ export interface FAQItem {
 export const FAQ_DATA: FAQItem[] = [
   {
     question: 'Are these the same events listed in the weekly newsletter?',
-    answer: 'No. The newsletter lists many great things happening around the city. This site is exclusively for events hosted and run by the Newcastle Digest team personally.',
-    category: 'general'
+    answer:
+      'No. The newsletter covers what is on around town. This site is for nights Newcastle Digest runs ourselves — dinners, clubs and activities we host or co-host.',
+    category: 'general',
   },
   {
     question: 'What do these events cost?',
-    answer: 'It depends. We host a mixture of free community meetups (like park pilates) and ticketed socials (like happy hours or dinners) where we need to cover venue or food costs.',
-    category: 'general'
+    answer:
+      'It depends. Some are free or low-cost (like beach Pilates). Others are ticketed when we need to cover a venue or booking fee. We will always say the price before you sign up.',
+    category: 'general',
   },
   {
     question: 'How does the Dinner Club work?',
-    answer: 'Dinner Club is our flagship small-group experience. You join the waitlist, and when we confirm a venue and date, we invite waitlist members to book. We curate the seating so you sit with like-minded locals.',
-    category: 'dinner-club'
+    answer:
+      'Join the Dinner Club notify list. When we lock in a venue and date, we invite people from that list to book. Tables are mixed so you meet new people — most guests come alone.',
+    category: 'dinner-club',
   },
   {
     question: "What's included?",
-    answer: "Your booking secures a seat at a curated dinner, plus an optional invite to after-dinner drinks. You'll pay for your own food and drinks at the restaurant.",
-    category: 'dinner-club'
+    answer:
+      'Your booking holds a seat at the dinner. You pay for your own food and drinks at the restaurant. After-dinner drinks are optional if the group wants to keep going.',
+    category: 'dinner-club',
   },
   {
-    question: 'How much does the dinner club cost?',
-    answer: "The booking fee is $15 per person, per dinner. You'll cover your own food and drinks at the restaurant.",
-    category: 'dinner-club'
+    question: 'How much does Dinner Club cost?',
+    answer:
+      'The booking fee is $15 per person, per dinner. Food and drinks at the restaurant are on you.',
+    category: 'dinner-club',
   },
   {
     question: 'Can I come alone?',
-    answer: "Absolutely. Most people do. Whether it's a free meetup or a ticketed dinner, we handle the hosting so it never feels awkward to arrive solo.",
-    category: 'general'
+    answer:
+      'Yes — most people do. Whether it is a free meetup or a ticketed dinner, you do not need to bring anyone.',
+    category: 'general',
   },
   {
     question: 'What is your refund policy?',
-    answer: "Plans change — we get it. You can cancel up to 72 hours before the dinner for a full refund by using the Cancel button on your dashboard. If you cancel after that, we'll still release your seat so the table can stay balanced, but we won't be able to issue a refund.",
-    category: 'dinner-club'
-  }
+    answer:
+      'Plans change — we get it. Cancel up to 72 hours before Dinner Club for a full refund via your booking dashboard. After that we can release your seat so the table stays balanced, but we cannot refund.',
+    category: 'dinner-club',
+  },
 ];

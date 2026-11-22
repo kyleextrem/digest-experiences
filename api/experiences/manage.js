@@ -93,66 +93,28 @@ export default async function handler(req, res) {
         return;
       }
 
-      const ideaIds = parsed.data.ideaIds;
-      if (ideaIds.length > 0) {
-        const { data: validIdeas, error: ideasError } = await supabase
-          .from('experience_ideas')
-          .select('id')
-          .in('id', ideaIds)
-          .eq('is_published', true);
-        if (ideasError) throw ideasError;
-        if (!validIdeas || validIdeas.length !== ideaIds.length) {
+      const { data, error } = await supabase.rpc('apply_interest_manage_update', {
+        p_token_hash: hashToken(parsed.data.token),
+        p_idea_ids: parsed.data.ideaIds,
+      });
+
+      if (error) {
+        if (error.code === '22023' || /invalid_idea_ids/i.test(error.message || '')) {
           sendJson(res, 400, { error: 'Unable to update interests.' });
           return;
         }
+        throw error;
       }
 
-      // Mark token used first so concurrent POSTs cannot both apply updates.
-      const tokenHash = hashToken(parsed.data.token);
-      const usedAt = new Date().toISOString();
-      const { data: tokenRow, error: consumeError } = await supabase
-        .from('interest_manage_tokens')
-        .update({ used_at: usedAt })
-        .eq('token_hash', tokenHash)
-        .is('used_at', null)
-        .gt('expires_at', usedAt)
-        .select('id, subscriber_id')
-        .maybeSingle();
-      if (consumeError) throw consumeError;
-      if (!tokenRow) {
+      if (!data?.ok) {
         sendJson(res, 400, { error: 'This link is invalid or has expired.' });
         return;
-      }
-
-      try {
-        const { error: deleteError } = await supabase
-          .from('subscriber_interests')
-          .delete()
-          .eq('subscriber_id', tokenRow.subscriber_id);
-        if (deleteError) throw deleteError;
-
-        if (ideaIds.length > 0) {
-          const { error: insertError } = await supabase.from('subscriber_interests').insert(
-            ideaIds.map((ideaId) => ({
-              subscriber_id: tokenRow.subscriber_id,
-              idea_id: ideaId,
-            }))
-          );
-          if (insertError) throw insertError;
-        }
-      } catch (applyError) {
-        await supabase
-          .from('interest_manage_tokens')
-          .update({ used_at: null })
-          .eq('id', tokenRow.id)
-          .eq('used_at', usedAt);
-        throw applyError;
       }
 
       sendJson(res, 200, {
         ok: true,
         message: 'Your interests have been updated.',
-        interestCount: ideaIds.length,
+        interestCount: data.interest_count,
       });
       return;
     }

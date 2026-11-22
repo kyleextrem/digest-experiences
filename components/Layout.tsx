@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 
@@ -7,14 +7,25 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
   const isAdmin = location.pathname.startsWith('/admin');
+  const isHome = location.pathname === '/';
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 16);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  useEffect(() => {
+    setIsMenuOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    document.body.style.overflow = isMenuOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isMenuOpen]);
 
   const navLinks = [
     { name: 'Explore', path: '/explore' },
@@ -24,34 +35,47 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   ];
 
   const isActive = (path: string) => location.pathname === path;
+  const solidNav = scrolled || !isHome || isMenuOpen;
 
   return (
-    <div className="flex flex-col min-h-screen font-sans text-brand-charcoal selection:bg-brand-charcoal selection:text-brand-paper">
-      <nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-in-out px-6 pt-6 ${
-          scrolled ? 'translate-y-[-10px]' : 'translate-y-0'
+    <div className="flex flex-col min-h-screen font-sans text-brand-ink">
+      <header
+        className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
+          solidNav ? 'bg-brand-foam/90 backdrop-blur-xl border-b border-brand-line shadow-sm' : 'bg-transparent'
         }`}
       >
-        <div
-          className={`max-w-5xl mx-auto transition-all duration-500 ${
-            scrolled ? 'glass-panel rounded-full px-8 py-3 shadow-sm' : 'py-4'
-          }`}
-        >
-          <div className="flex justify-between items-center">
-            <Link to="/" className="flex flex-col group">
-              <span className="text-sm font-bold tracking-tightest uppercase leading-none group-hover:italic transition-all">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6">
+          <div className="h-[4.5rem] md:h-20 flex items-center justify-between gap-4">
+            <Link to="/" className="group min-w-0 focus-ring">
+              <span
+                className={`block text-[0.7rem] sm:text-xs font-semibold uppercase tracking-[0.12em] leading-none transition-colors ${
+                  solidNav ? 'text-brand-mute' : 'text-white/70'
+                }`}
+              >
                 Newcastle Digest
               </span>
-              <span className="serif-display text-[10px] italic text-gray-400 opacity-80">Experiences</span>
+              <span
+                className={`block font-display text-xl sm:text-2xl leading-none mt-1 transition-colors ${
+                  solidNav ? 'text-brand-night' : 'text-white'
+                }`}
+              >
+                Experiences
+              </span>
             </Link>
 
-            <div className="hidden md:flex items-center space-x-8">
+            <nav className="hidden lg:flex items-center gap-7" aria-label="Primary">
               {navLinks.map((link) => (
                 <Link
                   key={link.path}
                   to={link.path}
-                  className={`text-[10px] uppercase tracking-widest font-semibold transition-all hover:text-brand-charcoal editorial-link ${
-                    isActive(link.path) ? 'text-brand-charcoal' : 'text-gray-400'
+                  className={`text-[0.78rem] font-bold tracking-wide uppercase transition-colors ${
+                    solidNav
+                      ? isActive(link.path)
+                        ? 'text-brand-tide'
+                        : 'text-brand-mute hover:text-brand-night'
+                      : isActive(link.path)
+                        ? 'text-white'
+                        : 'text-white/70 hover:text-white'
                   }`}
                 >
                   {link.name}
@@ -59,34 +83,37 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
               ))}
               <Link
                 to="/get-involved"
-                className="bg-brand-charcoal text-white px-5 py-2.5 rounded-full text-[10px] uppercase tracking-widest font-bold hover:scale-105 transition-transform active:scale-95"
+                className={solidNav ? 'btn-primary !py-2.5 !px-5 !text-[0.7rem]' : 'btn-on-dark !py-2.5 !px-5 !text-[0.7rem]'}
               >
                 Join waitlist
               </Link>
-            </div>
+            </nav>
 
-            <div className="md:hidden">
-              <button
-                onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="p-1 hover:opacity-60 transition-opacity"
-                aria-label="Toggle menu"
-              >
-                {isMenuOpen ? <X size={18} /> : <Menu size={18} />}
-              </button>
-            </div>
+            <button
+              type="button"
+              className={`lg:hidden p-2.5 focus-ring ${
+                solidNav ? 'text-brand-night' : 'text-white'
+              }`}
+              onClick={() => setIsMenuOpen((open) => !open)}
+              aria-expanded={isMenuOpen}
+              aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+            >
+              {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
           </div>
         </div>
+      </header>
 
-        {isMenuOpen && (
-          <div className="fixed inset-0 z-40 bg-brand-paper p-8 flex flex-col justify-center space-y-10 animate-fade-in">
-            <button onClick={() => setIsMenuOpen(false)} className="absolute top-10 right-8 p-1" aria-label="Close menu">
-              <X size={24} />
-            </button>
+      {isMenuOpen ? (
+        <div className="fixed inset-0 z-40 bg-brand-foam pt-24 px-6 pb-10 overflow-y-auto lg:hidden animate-fade-in">
+          <nav className="max-w-lg mx-auto space-y-2" aria-label="Mobile">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
                 to={link.path}
-                className="text-5xl font-serif tracking-tightest hover:italic text-brand-charcoal"
+                className={`block font-display text-4xl py-3 border-b border-brand-line ${
+                  isActive(link.path) ? 'text-brand-tide' : 'text-brand-night'
+                }`}
                 onClick={() => setIsMenuOpen(false)}
               >
                 {link.name}
@@ -94,108 +121,68 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
             ))}
             <Link
               to="/get-involved"
-              className="inline-block w-fit bg-brand-charcoal text-brand-paper px-8 py-4 rounded-full text-xs uppercase tracking-widest font-bold"
+              className="btn-primary mt-8 w-full"
               onClick={() => setIsMenuOpen(false)}
             >
               Join waitlist
             </Link>
-          </div>
-        )}
-      </nav>
-
-      <main className={`flex-grow animate-fade-in ${isAdmin ? 'pt-28' : 'pt-32'}`}>
-        <div className="reveal-container">
-          <div className="reveal-item">{children}</div>
+          </nav>
         </div>
+      ) : null}
+
+      <main className={`flex-grow ${isAdmin ? 'pt-24' : isHome ? '' : 'pt-24 md:pt-28'}`}>
+        {children}
       </main>
 
       {!isAdmin ? (
-        <footer className="bg-brand-paper px-6 pt-40 pb-12 border-t border-soft">
-          <div className="max-w-7xl mx-auto">
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-16 mb-24">
-              <div className="md:col-span-5 space-y-8">
-                <div className="flex flex-col">
-                  <span className="text-3xl font-bold tracking-tightest uppercase leading-none">
+        <footer className="mt-auto bg-brand-night text-white">
+          <div className="max-w-7xl mx-auto px-5 sm:px-6 pt-16 pb-10">
+            <div className="grid md:grid-cols-12 gap-12 md:gap-10 mb-14">
+              <div className="md:col-span-5 space-y-5">
+                <div>
+                  <p className="text-[0.7rem] font-extrabold uppercase tracking-[0.14em] text-white/50">
                     Newcastle Digest
-                  </span>
-                  <span className="serif-display text-xl italic text-gray-400 mt-1">Experiences</span>
+                  </p>
+                  <p className="font-display text-3xl mt-1">Experiences</p>
                 </div>
-                <p className="text-gray-500 text-lg font-light leading-relaxed max-w-sm text-balance">
-                  More reasons to get out there — dinners, clubs and local experiences from the team behind
-                  Newcastle Digest.
+                <p className="text-white/65 leading-relaxed max-w-md">
+                  Dinners, clubs and activities around Newcastle — from the team behind the Digest.
                 </p>
               </div>
 
-              <div className="md:col-span-2 md:col-start-7">
-                <h4 className="text-[9px] uppercase tracking-widest font-black text-gray-300 mb-8">
-                  Experiences
-                </h4>
-                <ul className="space-y-4">
-                  <li>
-                    <Link to="/explore" className="text-sm font-medium hover:italic transition-all">
-                      Explore
-                    </Link>
-                  </li>
-                  <li>
-                    <Link to="/past" className="text-sm font-medium hover:italic transition-all">
-                      Past
-                    </Link>
-                  </li>
-                  <li>
-                    <Link to="/dinners" className="text-sm font-medium hover:italic transition-all">
-                      Dinner Club
-                    </Link>
-                  </li>
-                  <li>
-                    <Link to="/partner" className="text-sm font-medium hover:italic transition-all">
-                      Partner
-                    </Link>
-                  </li>
-                  <li>
-                    <Link to="/faq" className="text-sm font-medium hover:italic transition-all">
-                      Help & FAQ
-                    </Link>
-                  </li>
+              <div className="md:col-span-2 md:col-start-7 space-y-4">
+                <p className="label-caps !text-white/40">Explore</p>
+                <ul className="space-y-3 text-sm text-white/80">
+                  <li><Link to="/explore" className="hover:text-white">Ideas</Link></li>
+                  <li><Link to="/past" className="hover:text-white">Past nights</Link></li>
+                  <li><Link to="/dinners" className="hover:text-white">Dinner Club</Link></li>
+                  <li><Link to="/partner" className="hover:text-white">Partner</Link></li>
                 </ul>
               </div>
 
-              <div className="md:col-span-2">
-                <h4 className="text-[9px] uppercase tracking-widest font-black text-gray-300 mb-8">
-                  Newsletter
-                </h4>
-                <ul className="space-y-4">
+              <div className="md:col-span-2 space-y-4">
+                <p className="label-caps !text-white/40">Support</p>
+                <ul className="space-y-3 text-sm text-white/80">
+                  <li><Link to="/faq" className="hover:text-white">FAQ</Link></li>
+                  <li><Link to="/contact" className="hover:text-white">Contact</Link></li>
+                  <li><Link to="/privacy" className="hover:text-white">Privacy</Link></li>
                   <li>
-                    <a
-                      href="https://newcastledigest.com"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-sm font-medium hover:italic transition-all"
-                    >
-                      Main Feed
+                    <a href="https://newcastledigest.com" target="_blank" rel="noopener noreferrer" className="hover:text-white">
+                      Main Digest
                     </a>
                   </li>
-                  <li>
-                    <Link to="/contact" className="text-sm font-medium hover:italic transition-all">
-                      Contact Us
-                    </Link>
-                  </li>
-                  <li>
-                    <Link to="/privacy" className="text-sm font-medium hover:italic transition-all">
-                      Privacy
-                    </Link>
-                  </li>
                 </ul>
               </div>
 
-              <div className="md:col-span-2">
-                <h4 className="text-[9px] uppercase tracking-widest font-black text-gray-300 mb-8">Social</h4>
-                <ul className="space-y-4">
+              <div className="md:col-span-2 space-y-4">
+                <p className="label-caps !text-white/40">Social</p>
+                <ul className="space-y-3 text-sm text-white/80">
                   <li>
                     <a
                       href="https://instagram.com/newcastledigest"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sm font-medium hover:italic transition-all"
+                      className="hover:text-white"
                     >
                       Instagram
                     </a>
@@ -204,16 +191,9 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
               </div>
             </div>
 
-            <div className="pt-12 border-t border-soft flex flex-col md:flex-row justify-between items-center gap-6">
-              <span className="text-[10px] uppercase tracking-widest font-bold text-gray-400">
-                &copy; {new Date().getFullYear()} Newcastle Digest Experiences
-              </span>
-              <a
-                href="https://digeststudio.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="serif-display text-sm font-normal text-gray-400 hover:text-brand-charcoal transition-colors"
-              >
+            <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between gap-4 text-sm text-white/45">
+              <span>&copy; {new Date().getFullYear()} Newcastle Digest Experiences</span>
+              <a href="https://digeststudio.com" target="_blank" rel="noopener noreferrer" className="hover:text-white/80">
                 Built by Digest Studio
               </a>
             </div>

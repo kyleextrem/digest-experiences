@@ -8,6 +8,8 @@ export type IdeaStatus =
 
 export type PopularitySignal = 'new' | 'early' | 'growing' | 'high';
 
+export type PastRecapLayout = 'photo-led' | 'story-led' | 'graphic-led';
+
 export interface ExperienceCategory {
   id: string;
   slug: string;
@@ -40,6 +42,54 @@ export interface PastExperience {
   ticket_note?: string | null;
   image_url?: string | null;
   sort_order?: number;
+  hero_image_url?: string | null;
+  body?: string[] | null;
+  collaborators?: PastRecapCollaborator[] | null;
+  gallery?: PastRecapPhoto[] | null;
+  cta_label?: string | null;
+  cta_href?: string | null;
+  layout_key?: PastRecapLayout | null;
+  seo_title?: string | null;
+  seo_description?: string | null;
+}
+
+export interface PastRecapCollaborator {
+  name: string;
+  role?: string;
+}
+
+export interface PastRecapPhoto {
+  src: string;
+  alt: string;
+  caption?: string;
+}
+
+export interface PastRecapCta {
+  label: string;
+  href: string;
+  supporting?: string;
+}
+
+export interface PastExperienceRecap {
+  slug: string;
+  title: string;
+  occurredOn: string;
+  venue: string;
+  summary: string;
+  attendeeNote?: string;
+  ticketNote?: string;
+  layout: PastRecapLayout;
+  seoTitle: string;
+  seoDescription: string;
+  hero?: PastRecapPhoto;
+  gallery?: PastRecapPhoto[];
+  body: string[];
+  details?: string[];
+  collaborators?: PastRecapCollaborator[];
+  cta: PastRecapCta;
+  relatedSlugs?: string[];
+  /** Internal editorial notes — never render on the public page. */
+  approvalNotes?: string[];
 }
 
 export interface RegisterPayload {

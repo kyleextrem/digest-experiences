@@ -35,31 +35,28 @@ const ConfirmInterest: React.FC = () => {
   }, [token]);
 
   return (
-    <div className="pb-32 px-6">
-      <div className="max-w-2xl mx-auto pt-16 md:pt-24 space-y-8">
-        <h1 className="text-5xl font-serif tracking-tight">
+    <div className="pb-28 px-5 sm:px-6">
+      <div className="max-w-2xl mx-auto pt-10 md:pt-16 space-y-8">
+        <p className="section-kicker">
+          {status === 'loading' ? 'Confirming' : status === 'success' ? 'Confirmed' : 'Link issue'}
+        </p>
+        <h1 className="font-display text-5xl md:text-6xl text-brand-night tracking-tight">
           {status === 'loading' ? 'Confirming…' : status === 'success' ? 'You are in.' : 'Link issue'}
         </h1>
-        <p className="text-xl text-gray-500 font-light leading-relaxed">{message}</p>
+        <p className="text-xl text-brand-mute leading-relaxed">{message}</p>
         {devManagePath ? (
-          <p className="text-sm text-gray-400">
+          <p className="text-sm text-brand-mute">
             Dev manage path:{' '}
-            <Link to={devManagePath} className="underline">
+            <Link to={devManagePath} className="underline text-brand-tide">
               {devManagePath}
             </Link>
           </p>
         ) : null}
-        <div className="flex flex-wrap gap-4">
-          <Link
-            to="/explore"
-            className="bg-brand-charcoal text-white px-7 py-4 rounded-full text-[10px] uppercase tracking-widest font-black"
-          >
+        <div className="flex flex-wrap gap-3">
+          <Link to="/explore" className="btn-primary">
             Explore ideas
           </Link>
-          <Link
-            to="/"
-            className="border border-soft px-7 py-4 rounded-full text-[10px] uppercase tracking-widest font-black"
-          >
+          <Link to="/" className="btn-secondary">
             Home
           </Link>
         </div>
