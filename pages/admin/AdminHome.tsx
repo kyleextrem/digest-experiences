@@ -66,6 +66,11 @@ const AdminHome: React.FC = () => {
   }, []);
 
   useEffect(() => {
+    // Recovery emails may land on /admin; keep the hash and send users to the reset form.
+    if (typeof window !== 'undefined' && window.location.hash.includes('type=recovery')) {
+      window.location.replace(`/admin/reset-password${window.location.hash}`);
+      return;
+    }
     refreshSession();
   }, [refreshSession]);
 

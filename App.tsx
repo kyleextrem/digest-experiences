@@ -18,6 +18,7 @@ import Privacy from './pages/Privacy';
 import Thanks from './pages/Thanks';
 import DinnerClubApril9 from './pages/DinnerClubApril9';
 import AdminHome from './pages/admin/AdminHome';
+import AdminResetPassword from './pages/admin/AdminResetPassword';
 
 const App: React.FC = () => {
   return (
@@ -41,6 +42,7 @@ const App: React.FC = () => {
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/thanks" element={<Thanks />} />
           <Route path="/admin" element={<AdminHome />} />
+          <Route path="/admin/reset-password" element={<AdminResetPassword />} />
         </Routes>
       </Layout>
     </BrowserRouter>
