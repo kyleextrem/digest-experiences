@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import PastExperienceCard from '../components/experiences/PastExperienceCard';
+import SuggestionForm from '../components/experiences/SuggestionForm';
 import DocumentMeta from '../components/DocumentMeta';
 import { fetchPastExperiences } from '../lib/api';
 import { mergePastExperiences } from '../lib/pastRecaps';
@@ -52,7 +53,7 @@ const Past: React.FC = () => {
         ))}
       </div>
 
-      <div className="px-5 sm:px-6 max-w-7xl mx-auto mt-16 md:mt-20">
+      <div className="px-5 sm:px-6 max-w-7xl mx-auto mt-16 md:mt-20 space-y-10">
         <div className="border border-brand-line bg-brand-mist/50 p-8 md:p-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
           <div className="space-y-2 max-w-lg">
             <h2 className="font-display text-3xl text-brand-night tracking-tight">What should we do next?</h2>
@@ -61,6 +62,21 @@ const Past: React.FC = () => {
           <Link to="/explore" className="btn-primary w-fit">
             See the ideas
           </Link>
+        </div>
+
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <div className="lg:col-span-5 space-y-4">
+            <p className="section-kicker">Suggestions</p>
+            <h2 className="font-display text-3xl md:text-4xl text-brand-night tracking-tight">
+              Missing something?
+            </h2>
+            <p className="text-brand-mute leading-relaxed">
+              If you have an idea for a night we have not tried yet, send it through.
+            </p>
+          </div>
+          <div className="lg:col-span-7">
+            <SuggestionForm />
+          </div>
         </div>
       </div>
     </div>

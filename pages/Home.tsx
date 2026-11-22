@@ -5,6 +5,7 @@ import PastExperienceCard from '../components/experiences/PastExperienceCard';
 import IdeaCard from '../components/experiences/IdeaCard';
 import InterestRegisterForm from '../components/experiences/InterestRegisterForm';
 import SelectionTray from '../components/experiences/SelectionTray';
+import SuggestionForm from '../components/experiences/SuggestionForm';
 import { fetchIdeas, fetchPastExperiences } from '../lib/api';
 import { FALLBACK_IDEAS } from '../lib/fallbackContent';
 import { mergePastExperiences } from '../lib/pastRecaps';
@@ -173,6 +174,26 @@ const Home: React.FC = () => {
             <InterestRegisterForm
               selectedIdeas={selectedIdeas}
               onClearSelection={() => setSelectedIds([])}
+            />
+          </div>
+        </div>
+      </section>
+
+      <section className="px-5 sm:px-6 pb-16 md:pb-20">
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <div className="lg:col-span-5 space-y-4">
+            <p className="section-kicker">Suggestions</p>
+            <h2 className="font-display text-4xl md:text-5xl text-brand-night tracking-tight">
+              Something we should try?
+            </h2>
+            <p className="text-lg text-brand-mute leading-relaxed">
+              If it is not on the list yet, send it through. Local, doable ideas work best.
+            </p>
+          </div>
+          <div className="lg:col-span-7">
+            <SuggestionForm
+              title="Pitch an idea"
+              subtitle="A night, a club, a one-off — whatever you would actually show up for."
             />
           </div>
         </div>

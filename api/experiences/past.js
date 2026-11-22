@@ -1,4 +1,4 @@
-import { createServiceClient } from '../_lib/supabase.js';
+import { createPublicClient } from '../_lib/supabase.js';
 import { methodNotAllowed, sendJson, corsHeaders } from '../_lib/http.js';
 
 const PUBLIC_COLUMNS =
@@ -20,7 +20,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const supabase = createServiceClient();
+    const supabase = createPublicClient();
     const slug =
       typeof req.query?.slug === 'string'
         ? req.query.slug.trim()

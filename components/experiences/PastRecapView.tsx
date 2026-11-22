@@ -203,23 +203,33 @@ const PastRecapView: React.FC<PastRecapViewProps> = ({ recap }) => {
           <div className="max-w-7xl mx-auto">
             <p className="label-caps mb-5">From the night</p>
             <div
-              className={`grid gap-4 ${recap.gallery.length === 1 ? 'max-w-3xl' : 'md:grid-cols-2'}`}
+              className={`grid gap-4 ${
+                recap.gallery.length === 1 ? 'max-w-xl md:max-w-2xl' : 'md:grid-cols-2'
+              }`}
             >
-              {recap.gallery.map((photo) => (
-                <figure key={photo.src} className="overflow-hidden border border-brand-line bg-brand-mist">
-                  <img
-                    src={photo.src}
-                    alt={photo.alt}
-                    className="w-full aspect-[4/3] object-cover"
-                    loading="lazy"
-                  />
-                  {photo.caption ? (
-                    <figcaption className="px-4 py-3 text-sm text-brand-mute border-t border-brand-line">
-                      {photo.caption}
-                    </figcaption>
-                  ) : null}
-                </figure>
-              ))}
+              {recap.gallery.map((photo) => {
+                const portrait = /garage-girls|social-group/i.test(photo.src);
+                return (
+                  <figure
+                    key={photo.src}
+                    className="overflow-hidden border border-brand-line bg-brand-mist"
+                  >
+                    <img
+                      src={photo.src}
+                      alt={photo.alt}
+                      className={`w-full object-cover ${
+                        portrait ? 'aspect-[3/4] object-[center_20%]' : 'aspect-[4/3] object-center'
+                      }`}
+                      loading="lazy"
+                    />
+                    {photo.caption ? (
+                      <figcaption className="px-4 py-3 text-sm text-brand-mute border-t border-brand-line">
+                        {photo.caption}
+                      </figcaption>
+                    ) : null}
+                  </figure>
+                );
+              })}
             </div>
           </div>
         </div>

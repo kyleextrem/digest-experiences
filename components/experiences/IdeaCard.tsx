@@ -1,7 +1,7 @@
 import React from 'react';
 import { Check } from 'lucide-react';
 import type { ExperienceIdea } from '../../lib/types';
-import { publicStatusLabel } from '../../lib/status';
+import { popularityLabel, publicStatusLabel } from '../../lib/status';
 import { trackEvent } from '../../lib/analytics';
 
 interface IdeaCardProps {
@@ -20,7 +20,13 @@ const IdeaCard: React.FC<IdeaCardProps> = ({
   featured = false,
 }) => {
   const status = publicStatusLabel(idea.status);
+  // Exact totals only once demand is meaningful; otherwise qualitative signal.
   const showCount = idea.interestCount != null && idea.interestCount >= 20;
+  const interestSignal = showCount
+    ? `${idea.interestCount} interested`
+    : idea.popularity && idea.popularity !== 'new'
+      ? popularityLabel(idea.popularity)
+      : null;
 
   const handleToggle = () => {
     if (!selected) {
@@ -67,8 +73,8 @@ const IdeaCard: React.FC<IdeaCardProps> = ({
           <p className="text-[0.95rem] text-brand-mute leading-relaxed">{idea.short_description}</p>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-brand-mute">
             {status ? <span>{status}</span> : null}
-            {status && showCount ? <span aria-hidden>·</span> : null}
-            {showCount ? <span>{idea.interestCount} interested</span> : null}
+            {status && interestSignal ? <span aria-hidden>·</span> : null}
+            {interestSignal ? <span>{interestSignal}</span> : null}
           </div>
           <p className={`text-sm font-semibold ${selected ? 'text-brand-tide' : 'text-brand-night'}`}>
             {selected ? 'Selected' : 'Add to your list'}
@@ -103,11 +109,11 @@ const IdeaCard: React.FC<IdeaCardProps> = ({
         {idea.name}
       </h3>
       <p className="mt-3 text-[0.95rem] text-brand-mute leading-relaxed">{idea.short_description}</p>
-      {(status || showCount) && (
+      {(status || interestSignal) && (
         <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-brand-mute">
           {status ? <span>{status}</span> : null}
-          {status && showCount ? <span aria-hidden>·</span> : null}
-          {showCount ? <span>{idea.interestCount} interested</span> : null}
+          {status && interestSignal ? <span aria-hidden>·</span> : null}
+          {interestSignal ? <span>{interestSignal}</span> : null}
         </div>
       )}
       <p className={`mt-5 text-sm font-semibold ${selected ? 'text-brand-tide' : 'text-brand-night'}`}>

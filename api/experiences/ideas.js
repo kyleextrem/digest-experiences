@@ -1,4 +1,4 @@
-import { createServiceClient } from '../_lib/supabase.js';
+import { createPublicClient } from '../_lib/supabase.js';
 import { methodNotAllowed, sendJson, corsHeaders } from '../_lib/http.js';
 
 export default async function handler(req, res) {
@@ -14,7 +14,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const supabase = createServiceClient();
+    const supabase = createPublicClient();
 
     const [{ data: ideas, error: ideasError }, { data: signals, error: signalsError }, { data: categories, error: categoriesError }] =
       await Promise.all([

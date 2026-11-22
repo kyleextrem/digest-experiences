@@ -1,7 +1,7 @@
 import { createServiceClient } from '../_lib/supabase.js';
 import { confirmSchema } from '../_lib/validation.js';
 import { hashToken, generateOpaqueToken, tokenExpiry } from '../_lib/tokens.js';
-import { sendManageInterestsEmail } from '../_lib/email.js';
+import { sendRegistrationConfirmedEmail } from '../_lib/email.js';
 import { enforceRateLimit } from '../_lib/rateLimit.js';
 import {
   corsHeaders,
@@ -57,10 +57,13 @@ export default async function handler(req, res) {
       return;
     }
 
-    const manageEmail = await sendManageInterestsEmail({
+    // Single transactional email: confirmation acknowledgement + manage link.
+    const confirmedEmail = await sendRegistrationConfirmedEmail({
       email: data.email,
       firstName: data.first_name,
-      token: manageToken,
+      interestCount: data.interest_count ?? 0,
+      intent: data.intent,
+      manageToken,
     });
 
     const payload = {
@@ -76,10 +79,10 @@ export default async function handler(req, res) {
 
     if (
       getEnv('EXPERIENCES_EXPOSE_DEV_CONFIRM_PATH') === 'true' &&
-      !manageEmail.sent &&
-      manageEmail.managePath
+      !confirmedEmail.sent &&
+      confirmedEmail.managePath
     ) {
-      payload.devManagePath = manageEmail.managePath;
+      payload.devManagePath = confirmedEmail.managePath;
     }
 
     sendJson(res, 200, payload);

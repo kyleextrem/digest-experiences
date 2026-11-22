@@ -2,7 +2,15 @@ import React, { useState } from 'react';
 import { submitSuggestion } from '../../lib/api';
 import { trackEvent } from '../../lib/analytics';
 
-const SuggestionForm: React.FC = () => {
+interface SuggestionFormProps {
+  title?: string;
+  subtitle?: string;
+}
+
+const SuggestionForm: React.FC<SuggestionFormProps> = ({
+  title = 'Got another idea?',
+  subtitle = "Tell us what you'd actually turn up for. We read every suggestion.",
+}) => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [suggestion, setSuggestion] = useState('');
@@ -35,10 +43,8 @@ const SuggestionForm: React.FC = () => {
   return (
     <div className="border border-brand-line bg-brand-mist/40 p-6 md:p-8 space-y-5">
       <div className="space-y-3">
-        <h3 className="font-display text-3xl text-brand-night tracking-tight">Got another idea?</h3>
-        <p className="text-brand-mute leading-relaxed">
-          Tell us what you'd actually turn up for. We read every suggestion.
-        </p>
+        <h3 className="font-display text-3xl text-brand-night tracking-tight">{title}</h3>
+        <p className="text-brand-mute leading-relaxed">{subtitle}</p>
       </div>
 
       {status === 'success' ? (

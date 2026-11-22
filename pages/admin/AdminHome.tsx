@@ -8,6 +8,9 @@ import type { IdeaStatus } from '../../lib/types';
 
 interface Overview {
   totalSubscribers: number;
+  pendingConfirmations: number;
+  totalConfirmedInterests: number;
+  generalWaitlistCount: number;
   interestByActivity: {
     idea_id: string;
     slug: string;
@@ -141,19 +144,35 @@ const AdminHome: React.FC = () => {
 
       {overview ? (
         <>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <StatCard label="Verified subscribers" value={String(overview.totalSubscribers)} />
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <StatCard label="Confirmed subscribers" value={String(overview.totalSubscribers)} />
+            <StatCard
+              label="Pending confirmations"
+              value={String(overview.pendingConfirmations ?? 0)}
+            />
+            <StatCard
+              label="Confirmed interest selections"
+              value={String(overview.totalConfirmedInterests ?? 0)}
+            />
+            <StatCard
+              label="General waitlist"
+              value={String(overview.generalWaitlistCount ?? 0)}
+              detail="Confirmed, no activity picks"
+            />
             <StatCard
               label="Most popular"
               value={overview.mostPopular[0]?.name || '—'}
               detail={
                 overview.mostPopular[0]
-                  ? `${overview.mostPopular[0].interest_count} interests`
+                  ? `${overview.mostPopular[0].interest_count} unique interested`
                   : undefined
               }
             />
-            <StatCard label="New partner enquiries" value={String(overview.newPartnerEnquiries.length)} />
-            <StatCard label="Unreviewed suggestions" value={String(overview.unreviewedSuggestions.length)} />
+            <StatCard
+              label="Open enquiries"
+              value={String(overview.newPartnerEnquiries.length + overview.unreviewedSuggestions.length)}
+              detail={`${overview.newPartnerEnquiries.length} partners · ${overview.unreviewedSuggestions.length} suggestions`}
+            />
           </div>
 
           <section className="space-y-4">
@@ -186,7 +205,10 @@ const AdminHome: React.FC = () => {
                     <p className="font-medium">{row.name}</p>
                     <p className="text-gray-400 text-xs">{statusLabel(row.status)}</p>
                   </div>
-                  <p className="font-serif text-xl">{row.interest_count}</p>
+                  <div className="text-right">
+                    <p className="font-serif text-xl">{row.interest_count}</p>
+                    <p className="text-[10px] uppercase tracking-widest text-gray-400">unique</p>
+                  </div>
                 </div>
               ))}
             </div>

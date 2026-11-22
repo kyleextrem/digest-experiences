@@ -2,15 +2,11 @@
 
 Additive Experiences layer on top of the existing Dinner Club site. Dinner Club (HubSpot, Airtable, Humanitix, quiz, Stripe APIs) is unchanged.
 
-## 1. Create a dedicated Supabase project
+## 1. Supabase project
 
-Recommended:
+Use the existing Experiences Supabase project (do not create another).
 
-- **Name:** `newcastle-digest-experiences`
-- **Region:** `ap-southeast-2` (Sydney) — closest to Newcastle, NSW
-- **Plan:** Free is fine to start
-
-Do not reuse Jobs / Playgrounds / Studio projects for Experiences data.
+Local and Vercel must point at that project’s URL + anon/publishable key + service_role/secret key.
 
 ## 2. Apply the foundation migration (manual approval required)
 

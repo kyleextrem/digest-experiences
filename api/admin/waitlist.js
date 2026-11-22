@@ -44,18 +44,28 @@ export default async function handler(req, res) {
     }
 
     if (format === 'csv') {
-      const header = ['first_name', 'email', 'interests', 'consent_at', 'created_at'];
+      const header = [
+        'first_name',
+        'email',
+        'interests',
+        'marketing_consent',
+        'consent_at',
+        'email_verified_at',
+        'created_at',
+      ];
       const lines = [header.join(',')];
       for (const row of rows) {
         const interests = (row.subscriber_interests || [])
-          .map((item) => item.experience_ideas?.slug || item.idea_id)
+          .map((item) => item.experience_ideas?.name || item.experience_ideas?.slug || item.idea_id)
           .join('|');
         lines.push(
           [
             csvEscape(row.first_name),
             csvEscape(row.email),
             csvEscape(interests),
+            csvEscape(row.marketing_consent === true ? 'true' : 'false'),
             csvEscape(row.consent_at || ''),
+            csvEscape(row.email_verified_at || ''),
             csvEscape(row.created_at || ''),
           ].join(',')
         );

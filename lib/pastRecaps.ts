@@ -50,7 +50,7 @@ export const PAST_RECAPS: PastExperienceRecap[] = [
     },
     relatedSlugs: ['newcastle-digest-trivia-night', 'beachside-pilates'],
     approvalNotes: [
-      'Garage Girls story included without naming individuals. Confirm permission before publishing identifiable photos or names.',
+      'Garage Girls story included without naming individuals. Group photo supplied for Trivia Night recap — do not add names without confirmation.',
     ],
   },
   {
@@ -94,10 +94,22 @@ export const PAST_RECAPS: PastExperienceRecap[] = [
     summary:
       'A community trivia night at Modus Merewether — Newcastle questions, general knowledge, and a few prizes.',
     attendeeNote: 'Approximately 35 attendees.',
-    layout: 'graphic-led',
+    layout: 'photo-led',
     seoTitle: 'Newcastle Digest Trivia Night — 30 July 2026 | Newcastle Digest Experiences',
     seoDescription:
       'Recap of Newcastle Digest Trivia Night at Modus Merewether on 30 July 2026 — about 35 attendees, local questions and prizes.',
+    hero: {
+      src: '/past/modus-merewether.jpg',
+      alt: 'Interior of Modus Merewether on trivia night',
+      caption: 'Modus Merewether',
+    },
+    gallery: [
+      {
+        src: '/past/garage-girls-modus.jpg',
+        alt: 'The Garage Girls plus Lucy at Newcastle Digest Trivia Night',
+        caption: 'The Garage Girls plus Lucy — back again after Dinner Club',
+      },
+    ],
     body: [
       'On 30 July 2026 we hosted trivia at Modus Merewether. Around 35 people turned up for a mix of Newcastle-related questions and general knowledge, with prizes on the line.',
       'It was a straightforward community night — tables, questions, a bit of friendly competition, and a room that felt easy to walk into alone.',

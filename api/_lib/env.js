@@ -1,5 +1,5 @@
 export function requireEnv(name) {
-  const value = process.env[name];
+  const value = resolveEnv(name);
   if (!value) {
     throw new Error(`Missing required environment variable: ${name}`);
   }
@@ -7,14 +7,46 @@ export function requireEnv(name) {
 }
 
 export function getEnv(name, fallback = undefined) {
-  return process.env[name] ?? fallback;
+  return resolveEnv(name) ?? fallback;
+}
+
+/**
+ * Resolve an env var, including common aliases used across Vite / Next / Vercel.
+ * Never prefers a public alias when a server-only name is requested for secrets.
+ */
+function resolveEnv(name) {
+  if (process.env[name]) return process.env[name];
+
+  switch (name) {
+    case 'SUPABASE_URL':
+      return (
+        process.env.NEXT_PUBLIC_SUPABASE_URL ||
+        process.env.VITE_SUPABASE_URL ||
+        undefined
+      );
+    case 'SUPABASE_ANON_KEY':
+      return (
+        process.env.SUPABASE_PUBLISHABLE_KEY ||
+        process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+        process.env.VITE_SUPABASE_PUBLISHABLE_KEY ||
+        process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+        process.env.VITE_SUPABASE_ANON_KEY ||
+        undefined
+      );
+    case 'SUPABASE_SERVICE_ROLE_KEY':
+      // Modern secret key alias only — never fall back to publishable/anon.
+      return process.env.SUPABASE_SECRET_KEY || undefined;
+    default:
+      return undefined;
+  }
 }
 
 export function getAppBaseUrl() {
   return (
     process.env.EXPERIENCES_APP_URL ||
     process.env.NEXT_PUBLIC_BASE_URL ||
-    process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL &&
+      `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`) ||
     'http://localhost:3000'
   ).replace(/\/$/, '');
 }
