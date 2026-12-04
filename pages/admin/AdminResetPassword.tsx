@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { getSupabaseBrowserClient } from '../../lib/supabaseBrowser';
 
 type Status = 'checking' | 'ready' | 'saving' | 'done' | 'invalid';
 
 const AdminResetPassword: React.FC = () => {
+  const [params] = useSearchParams();
   const [status, setStatus] = useState<Status>('checking');
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
@@ -17,6 +18,9 @@ const AdminResetPassword: React.FC = () => {
     const markReady = () => {
       if (!cancelled) setStatus('ready');
     };
+    const markInvalid = () => {
+      if (!cancelled) setStatus('invalid');
+    };
 
     const { data } = supabase.auth.onAuthStateChange((event) => {
       if (event === 'PASSWORD_RECOVERY') {
@@ -25,7 +29,26 @@ const AdminResetPassword: React.FC = () => {
     });
 
     (async () => {
-      // Recovery links land with tokens in the URL; supabase-js hydrates the session.
+      const tokenHash = params.get('token_hash');
+      const type = params.get('type');
+
+      // Custom recovery emails land with token_hash so we avoid Auth redirect allowlists.
+      if (tokenHash && type === 'recovery') {
+        const { error: verifyError } = await supabase.auth.verifyOtp({
+          token_hash: tokenHash,
+          type: 'recovery',
+        });
+        if (cancelled) return;
+        if (verifyError) {
+          markInvalid();
+          return;
+        }
+        // Drop secrets from the address bar after the session is established.
+        window.history.replaceState({}, document.title, '/admin/reset-password');
+        markReady();
+        return;
+      }
+
       const { data: sessionData } = await supabase.auth.getSession();
       if (cancelled) return;
       if (sessionData.session) {
@@ -33,7 +56,6 @@ const AdminResetPassword: React.FC = () => {
         return;
       }
 
-      // Give the client a moment to parse the hash before treating it as invalid.
       window.setTimeout(async () => {
         if (cancelled) return;
         const { data: retry } = await supabase.auth.getSession();
@@ -41,7 +63,7 @@ const AdminResetPassword: React.FC = () => {
           markReady();
           return;
         }
-        setStatus('invalid');
+        markInvalid();
       }, 800);
     })();
 
@@ -49,7 +71,7 @@ const AdminResetPassword: React.FC = () => {
       cancelled = true;
       data.subscription.unsubscribe();
     };
-  }, []);
+  }, [params]);
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();

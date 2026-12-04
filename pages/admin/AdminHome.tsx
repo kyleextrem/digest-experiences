@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import AdminLogin from './AdminLogin';
+import AdminExperiencesPanel from '../../components/admin/AdminExperiencesPanel';
 import { adminFetch } from '../../lib/api';
 import { getSupabaseBrowserClient } from '../../lib/supabaseBrowser';
 import { statusLabel } from '../../lib/status';
@@ -331,9 +332,10 @@ const AdminHome: React.FC = () => {
         </div>
       </section>
 
+      <AdminExperiencesPanel accessToken={accessToken} ideas={ideas} />
+
       <p className="text-sm text-gray-400">
-        Past experiences and confirmed events can be managed via API or a follow-up admin screen. Public
-        archive: <Link to="/past">/past</Link>
+        Public archive: <Link to="/past">/past</Link> · Upcoming: <Link to="/events">/events</Link>
       </p>
     </div>
   );

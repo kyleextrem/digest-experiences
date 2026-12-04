@@ -2,17 +2,19 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import PastExperienceCard from '../components/experiences/PastExperienceCard';
+import ConfirmedExperienceCard from '../components/experiences/ConfirmedExperienceCard';
 import IdeaCard from '../components/experiences/IdeaCard';
 import InterestRegisterForm from '../components/experiences/InterestRegisterForm';
 import SelectionTray from '../components/experiences/SelectionTray';
 import SuggestionForm from '../components/experiences/SuggestionForm';
-import { fetchIdeas, fetchPastExperiences } from '../lib/api';
+import { fetchConfirmedExperiences, fetchIdeas, fetchPastExperiences } from '../lib/api';
 import { FALLBACK_IDEAS } from '../lib/fallbackContent';
 import { mergePastExperiences } from '../lib/pastRecaps';
-import type { ExperienceIdea, PastExperience } from '../lib/types';
+import type { ConfirmedExperience, ExperienceIdea, PastExperience } from '../lib/types';
 
 const Home: React.FC = () => {
   const [ideas, setIdeas] = useState<ExperienceIdea[]>([]);
+  const [upcoming, setUpcoming] = useState<ConfirmedExperience[]>([]);
   const [past, setPast] = useState<PastExperience[]>([]);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const voteRef = useRef<HTMLDivElement>(null);
@@ -22,15 +24,21 @@ const Home: React.FC = () => {
     let cancelled = false;
     (async () => {
       try {
-        const [ideasData, pastData] = await Promise.all([fetchIdeas(), fetchPastExperiences()]);
+        const [ideasData, pastData, upcomingData] = await Promise.all([
+          fetchIdeas(),
+          fetchPastExperiences(),
+          fetchConfirmedExperiences('upcoming').catch(() => ({ experiences: [] as ConfirmedExperience[] })),
+        ]);
         if (!cancelled) {
           setIdeas(ideasData.ideas);
           setPast(mergePastExperiences(pastData.experiences));
+          setUpcoming(upcomingData.experiences);
         }
       } catch {
         if (!cancelled) {
           setIdeas(FALLBACK_IDEAS);
           setPast(mergePastExperiences([]));
+          setUpcoming([]);
         }
       }
     })();
@@ -103,15 +111,46 @@ const Home: React.FC = () => {
         </div>
       </section>
 
+      {upcoming.length > 0 ? (
+        <section className="px-5 sm:px-6 py-16 md:py-24 border-b border-brand-line">
+          <div className="max-w-7xl mx-auto space-y-10">
+            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+              <div className="max-w-2xl space-y-4">
+                <p className="section-kicker">Upcoming</p>
+                <h2 className="font-display text-4xl md:text-5xl text-brand-night tracking-tight">
+                  Confirmed experiences
+                </h2>
+                <p className="text-lg text-brand-mute leading-relaxed">
+                  Dated sessions with tickets — separate from registering interest on Explore.
+                </p>
+              </div>
+              <Link to="/events" className="btn-secondary w-fit">
+                All upcoming
+                <ArrowRight size={14} />
+              </Link>
+            </div>
+            <div className="space-y-6">
+              {upcoming.slice(0, 3).map((experience, index) => (
+                <ConfirmedExperienceCard
+                  key={experience.id}
+                  experience={experience}
+                  featured={index === 0}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
       <section ref={voteRef} className="scroll-mt-28 px-5 sm:px-6 py-16 md:py-24">
         <div className="max-w-7xl mx-auto">
           <div className="max-w-2xl mb-10 space-y-4">
-            <p className="section-kicker">Next up</p>
+            <p className="section-kicker">Explore</p>
             <h2 className="font-display text-4xl md:text-5xl text-brand-night tracking-tight">
               What should we do next?
             </h2>
             <p className="text-lg text-brand-mute leading-relaxed">
-              We've got a few ideas. Tell us which ones you'd actually turn up for, then join the list.
+              Ideas still gathering interest — not ticket bookings. Tell us which ones you'd turn up for.
             </p>
           </div>
           <div className="grid sm:grid-cols-2 gap-4 md:gap-5">
@@ -204,11 +243,10 @@ const Home: React.FC = () => {
           <div className="space-y-4">
             <p className="section-kicker">Partner</p>
             <h2 className="font-display text-3xl md:text-4xl text-brand-night tracking-tight">
-              Run something with us.
+              Let's create something together.
             </h2>
             <p className="text-brand-mute leading-relaxed">
-              Hosts, instructors, venues, clubs — if you put something on already, or have an idea, get in
-              touch.
+              Are you a Newcastle business with an experience worth sharing?
             </p>
           </div>
           <div className="md:justify-self-end">

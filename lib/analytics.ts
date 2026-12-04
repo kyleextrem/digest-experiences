@@ -2,7 +2,10 @@ type AnalyticsEvent =
   | 'idea_select'
   | 'waitlist_submit'
   | 'partner_submit'
-  | 'suggestion_submit';
+  | 'suggestion_submit'
+  | 'experience_view'
+  | 'booking_click'
+  | 'sponsorship_enquiry';
 
 /**
  * Lightweight analytics hook. Forwards to window.dataLayer / gtag when present.

@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
+import { fetchConfirmedExperiences } from '../lib/api';
 
 const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hasUpcoming, setHasUpcoming] = useState(false);
   const location = useLocation();
   const isAdmin = location.pathname.startsWith('/admin');
   const isHome = location.pathname === '/';
@@ -27,7 +29,23 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     };
   }, [isMenuOpen]);
 
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const data = await fetchConfirmedExperiences('upcoming');
+        if (!cancelled) setHasUpcoming(data.experiences.length > 0);
+      } catch {
+        if (!cancelled) setHasUpcoming(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [location.pathname]);
+
   const navLinks = [
+    ...(hasUpcoming ? [{ name: 'Upcoming', path: '/events' }] : []),
     { name: 'Explore', path: '/explore' },
     { name: 'Past', path: '/past' },
     { name: 'Dinner Club', path: '/dinners' },
@@ -153,7 +171,10 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
               <div className="md:col-span-2 md:col-start-7 space-y-4">
                 <p className="label-caps !text-white/40">Explore</p>
                 <ul className="space-y-3 text-sm text-white/80">
-                  <li><Link to="/explore" className="hover:text-white">Ideas</Link></li>
+                  {hasUpcoming ? (
+                    <li><Link to="/events" className="hover:text-white">Upcoming</Link></li>
+                  ) : null}
+                  <li><Link to="/explore" className="hover:text-white">Explore</Link></li>
                   <li><Link to="/past" className="hover:text-white">Past nights</Link></li>
                   <li><Link to="/dinners" className="hover:text-white">Dinner Club</Link></li>
                   <li><Link to="/partner" className="hover:text-white">Partner</Link></li>

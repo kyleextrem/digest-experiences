@@ -1,4 +1,4 @@
-import type { ExperienceIdea, PastExperience, RegisterPayload } from './types';
+import type { ConfirmedExperience, ExperienceIdea, PastExperience, RegisterPayload } from './types';
 
 async function parseJson<T>(response: Response): Promise<T> {
   const data = await response.json();
@@ -13,6 +13,29 @@ export async function fetchIdeas(): Promise<{
   categories: { id: string; slug: string; name: string }[];
 }> {
   const response = await fetch('/api/experiences/ideas');
+  return parseJson(response);
+}
+
+export async function fetchConfirmedExperiences(
+  scope: 'upcoming' | 'all' = 'upcoming'
+): Promise<{ experiences: ConfirmedExperience[] }> {
+  const response = await fetch(`/api/experiences/confirmed?scope=${scope}`);
+  return parseJson(response);
+}
+
+export async function fetchConfirmedExperience(
+  slug: string
+): Promise<{ experience: ConfirmedExperience }> {
+  const response = await fetch(`/api/experiences/confirmed?slug=${encodeURIComponent(slug)}`);
+  return parseJson(response);
+}
+
+export async function fetchConfirmedForIdea(
+  ideaId: string
+): Promise<{ experiences: ConfirmedExperience[] }> {
+  const response = await fetch(
+    `/api/experiences/confirmed?ideaId=${encodeURIComponent(ideaId)}`
+  );
   return parseJson(response);
 }
 

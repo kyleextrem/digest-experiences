@@ -47,8 +47,9 @@ export const FALLBACK_IDEAS: ExperienceIdea[] = [
   {
     id: '00000000-0000-4000-8000-000000000005',
     slug: 'coffee-meetups',
-    name: 'Coffee meetups',
-    short_description: 'Morning catch-ups at independent cafes — bring yourself, leave with a few new faces.',
+    name: 'Coffee experiences',
+    short_description:
+      'Cafe meetups, roasting and tasting sessions, and other coffee ideas worth turning up for.',
     status: 'exploring',
     icon_key: 'coffee',
     popularity: 'new',
@@ -58,7 +59,8 @@ export const FALLBACK_IDEAS: ExperienceIdea[] = [
     id: '00000000-0000-4000-8000-000000000006',
     slug: 'creative-workshops',
     name: 'Creative workshops',
-    short_description: 'Hands-on sessions with local makers — pottery, print, photo and more.',
+    short_description:
+      'Hands-on sessions with local makers — pottery, candle making, floristry, print, photo and more.',
     status: 'exploring',
     icon_key: 'palette',
     popularity: 'new',
@@ -78,7 +80,8 @@ export const FALLBACK_IDEAS: ExperienceIdea[] = [
     id: '00000000-0000-4000-8000-000000000008',
     slug: 'cooking',
     name: 'Cooking experiences',
-    short_description: 'Cook together, eat together — classes and shared kitchen nights with local hosts.',
+    short_description:
+      'Cooking workshops, shared kitchen nights, bakery tours and other food ideas with local hosts.',
     status: 'exploring',
     icon_key: 'chef',
     popularity: 'new',

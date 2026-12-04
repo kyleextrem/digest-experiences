@@ -12,39 +12,35 @@ function fromAddress() {
   );
 }
 
-function emailShell({ preview, heading, bodyHtml }) {
-  const brand = 'Newcastle Digest Experiences';
+function brandShell({ title, preview, bodyHtml }) {
   return `<!DOCTYPE html>
-<html lang="en-AU">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>${escapeHtml(heading)}</title>
+  <title>${escapeHtml(title)}</title>
 </head>
-<body style="margin:0;padding:0;background:#f4f1ea;color:#1a1a1a;font-family:Georgia,'Times New Roman',serif;">
+<body style="margin:0;padding:0;background:#F5F7F6;color:#14212B;font-family:Georgia,'Times New Roman',serif;">
   <div style="display:none;max-height:0;overflow:hidden;opacity:0;">${escapeHtml(preview)}</div>
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f4f1ea;padding:32px 16px;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#F5F7F6;padding:24px 12px;">
     <tr>
       <td align="center">
-        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:560px;background:#ffffff;border:1px solid #e4ddd0;">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:560px;background:#ffffff;border:1px solid rgba(11,31,42,0.12);">
           <tr>
-            <td style="padding:28px 28px 8px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#6b655c;">
-              ${escapeHtml(brand)}
+            <td style="padding:28px 28px 12px;font-family:Arial,Helvetica,sans-serif;">
+              <p style="margin:0;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#5C6B73;font-weight:700;">Newcastle Digest</p>
+              <p style="margin:6px 0 0;font-size:22px;line-height:1.2;color:#0B1F2A;font-family:Georgia,'Times New Roman',serif;">Experiences</p>
             </td>
           </tr>
           <tr>
-            <td style="padding:8px 28px 0;font-size:28px;line-height:1.2;color:#1a1a1a;">
-              ${escapeHtml(heading)}
-            </td>
-          </tr>
-          <tr>
-            <td style="padding:20px 28px 28px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:16px;line-height:1.6;color:#3f3a34;">
+            <td style="padding:8px 28px 28px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.55;color:#14212B;">
               ${bodyHtml}
             </td>
           </tr>
           <tr>
-            <td style="padding:0 28px 28px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:13px;line-height:1.5;color:#6b655c;border-top:1px solid #eee8dc;">
-              <p style="margin:20px 0 0;">This is for Newcastle Digest Experiences updates only — separate from the main Digest newsletter and Dinner Club booking list.</p>
+            <td style="padding:18px 28px 28px;border-top:1px solid rgba(11,31,42,0.12);font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.5;color:#5C6B73;">
+              <p style="margin:0;">This is about Newcastle Digest Experiences — dinners, clubs and activities — not the main Digest newsletter or Dinner Club booking.</p>
+              <p style="margin:12px 0 0;">Questions? Reply to this email or write to events@newcastledigest.com.</p>
             </td>
           </tr>
         </table>
@@ -55,45 +51,42 @@ function emailShell({ preview, heading, bodyHtml }) {
 </html>`;
 }
 
-function ctaButton(url, label) {
-  return `<p style="margin:28px 0;">
-  <a href="${escapeHtml(url)}" style="display:inline-block;background:#0f766e;color:#ffffff;text-decoration:none;padding:14px 22px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:14px;font-weight:600;letter-spacing:0.02em;">
-    ${escapeHtml(label)}
-  </a>
-</p>
-<p style="margin:0;font-size:13px;color:#6b655c;">If the button does not work, copy and paste this link:<br />
-<a href="${escapeHtml(url)}" style="color:#0f766e;word-break:break-all;">${escapeHtml(url)}</a></p>`;
+function ctaButton(href, label) {
+  return `<p style="margin:24px 0;">
+  <a href="${href}" style="display:inline-block;background:#1A6B63;color:#ffffff;text-decoration:none;padding:12px 18px;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:700;">${escapeHtml(label)}</a>
+</p>`;
 }
 
 /**
- * Sends confirmation/update emails when EXPERIENCES_SEND_EMAILS=true.
- * Never logs raw tokens. Returns { sent, confirmPath } for safe local testing.
+ * Email confirmation after register. Sends only when EXPERIENCES_SEND_EMAILS=true.
+ * Never logs raw tokens. Returns { sent, confirmPath } for local testing.
  */
 export async function sendRegistrationEmail({ email, firstName, token, intent }) {
   const baseUrl = getAppBaseUrl();
   const confirmPath = `/confirm-interest?token=${encodeURIComponent(token)}`;
   const confirmUrl = `${baseUrl}${confirmPath}`;
-
   const isUpdate = intent === 'update_interests';
+
   const subject = isUpdate
-    ? 'Confirm your Newcastle Digest Experiences interests'
+    ? 'Confirm your Experiences interest update'
     : 'Confirm your Newcastle Digest Experiences signup';
 
-  const heading = isUpdate ? 'Confirm your interest update' : 'Confirm your email';
-  const intro = isUpdate
-    ? 'We received a request to update the experiences you are interested in.'
-    : 'Thanks for joining Newcastle Digest Experiences. Confirm your email to finish signing up.';
+  const bodyHtml = `
+    <p style="margin:0 0 12px;">Hi ${escapeHtml(firstName)},</p>
+    <p style="margin:0 0 12px;">${
+      isUpdate
+        ? 'We got a request to update which Experiences you are interested in.'
+        : 'Thanks for joining the Newcastle Digest Experiences list.'
+    }</p>
+    <p style="margin:0 0 12px;">Please confirm your email to finish. This is interest registration only — it does not book a ticket.</p>
+    ${ctaButton(confirmUrl, isUpdate ? 'Confirm update' : 'Confirm signup')}
+    <p style="margin:0;font-size:14px;color:#5C6B73;">This link expires in 24 hours. If you did not request this, you can ignore the email.</p>
+  `;
 
-  const html = emailShell({
+  const html = brandShell({
+    title: subject,
     preview: subject,
-    heading,
-    bodyHtml: `
-      <p style="margin:0 0 16px;">Hi ${escapeHtml(firstName)},</p>
-      <p style="margin:0 0 16px;">${intro}</p>
-      <p style="margin:0 0 16px;">This registers your interest only — it is not a ticket booking.</p>
-      ${ctaButton(confirmUrl, isUpdate ? 'Confirm interest update' : 'Confirm email')}
-      <p style="margin:24px 0 0;font-size:13px;color:#6b655c;">This link expires in 24 hours and can only be used once. If you did not request this, you can ignore this email.</p>
-    `,
+    bodyHtml,
   });
 
   if (!isEmailSendEnabled()) {
@@ -110,10 +103,13 @@ export async function sendRegistrationEmail({ email, firstName, token, intent })
   return { sent: true, confirmPath: null };
 }
 
+/**
+ * Post-confirm acknowledgement, including the manage-interests link.
+ */
 export async function sendRegistrationConfirmedEmail({
   email,
   firstName,
-  interestCount,
+  interestCount = 0,
   intent,
   manageToken,
 }) {
@@ -122,39 +118,36 @@ export async function sendRegistrationConfirmedEmail({
     ? `/manage-interests?token=${encodeURIComponent(manageToken)}`
     : null;
   const manageUrl = managePath ? `${baseUrl}${managePath}` : null;
-
   const isUpdate = intent === 'update_interests';
+
   const subject = isUpdate
     ? 'Your Experiences interests are updated'
-    : 'You are on the Newcastle Digest Experiences list';
+    : 'You are on the Experiences list';
 
   const interestLine =
     interestCount > 0
-      ? `We have saved ${interestCount} activit${interestCount === 1 ? 'y' : 'ies'} against your email.`
-      : 'You are on the general Experiences waitlist. You can add activity interests any time.';
+      ? `We have saved ${interestCount} ${interestCount === 1 ? 'interest' : 'interests'}.`
+      : 'You are on the general Experiences waitlist — no specific activities selected yet.';
 
   const manageBlock = manageUrl
-    ? `
-      <p style="margin:16px 0;">Need to change what you are interested in?</p>
-      ${ctaButton(manageUrl, 'Manage your interests')}
-      <p style="margin:16px 0 0;font-size:13px;color:#6b655c;">This manage link expires in 24 hours and works once.</p>
-    `
-    : `<p style="margin:16px 0 0;">To update preferences later, register again with the same email and we will send a fresh confirmation link.</p>`;
+    ? `${ctaButton(manageUrl, 'Manage your interests')}
+       <p style="margin:0;font-size:14px;color:#5C6B73;">That manage link expires in 24 hours and can only be used once.</p>`
+    : '';
 
-  const html = emailShell({
+  const bodyHtml = `
+    <p style="margin:0 0 12px;">Hi ${escapeHtml(firstName)},</p>
+    <p style="margin:0 0 12px;">${
+      isUpdate ? 'Your interests are updated.' : 'You are confirmed on the Newcastle Digest Experiences list.'
+    }</p>
+    <p style="margin:0 0 12px;">${escapeHtml(interestLine)}</p>
+    <p style="margin:0 0 12px;">We will email when something you care about is moving forward. This is not a ticket booking.</p>
+    ${manageBlock}
+  `;
+
+  const html = brandShell({
+    title: subject,
     preview: subject,
-    heading: isUpdate ? 'Interests updated' : 'You are confirmed',
-    bodyHtml: `
-      <p style="margin:0 0 16px;">Hi ${escapeHtml(firstName)},</p>
-      <p style="margin:0 0 16px;">${
-        isUpdate
-          ? 'Your Newcastle Digest Experiences interests are now up to date.'
-          : 'Thanks — your email is confirmed and you are on the Experiences updates list.'
-      }</p>
-      <p style="margin:0 0 16px;">${interestLine}</p>
-      <p style="margin:0 0 16px;">We will only email you about Experiences you may care about. This is not a ticket purchase.</p>
-      ${manageBlock}
-    `,
+    bodyHtml,
   });
 
   if (!isEmailSendEnabled()) {
@@ -171,34 +164,15 @@ export async function sendRegistrationConfirmedEmail({
   return { sent: true, managePath: null };
 }
 
+/** @deprecated Prefer sendRegistrationConfirmedEmail which includes the manage link. */
 export async function sendManageInterestsEmail({ email, firstName, token }) {
-  const baseUrl = getAppBaseUrl();
-  const managePath = `/manage-interests?token=${encodeURIComponent(token)}`;
-  const manageUrl = `${baseUrl}${managePath}`;
-
-  const html = emailShell({
-    preview: 'Manage your Newcastle Digest Experiences interests',
-    heading: 'Manage your interests',
-    bodyHtml: `
-      <p style="margin:0 0 16px;">Hi ${escapeHtml(firstName)},</p>
-      <p style="margin:0 0 16px;">Use the secure link below to review or change the Newcastle Digest Experiences you are interested in.</p>
-      ${ctaButton(manageUrl, 'Manage your interests')}
-      <p style="margin:24px 0 0;font-size:13px;color:#6b655c;">This link expires in 24 hours and can only be used once.</p>
-    `,
+  return sendRegistrationConfirmedEmail({
+    email,
+    firstName,
+    interestCount: 0,
+    intent: 'update_interests',
+    manageToken: token,
   });
-
-  if (!isEmailSendEnabled()) {
-    return { sent: false, managePath };
-  }
-
-  await getResend().emails.send({
-    from: fromAddress(),
-    to: email,
-    subject: 'Manage your Newcastle Digest Experiences interests',
-    html,
-  });
-
-  return { sent: true, managePath: null };
 }
 
 export async function notifyPartnerEnquiry({ name, email, organisation, collaborationType }) {
@@ -211,15 +185,61 @@ export async function notifyPartnerEnquiry({ name, email, organisation, collabor
     from: fromAddress(),
     to,
     subject: `Partner enquiry: ${collaborationType}`,
-    html: emailShell({
-      preview: `Partner enquiry from ${name}`,
-      heading: 'New partner enquiry',
+    html: brandShell({
+      title: 'Partner enquiry',
+      preview: `New partner enquiry from ${name}`,
       bodyHtml: `
-        <p style="margin:0 0 12px;">From ${escapeHtml(name)} (${escapeHtml(email)}).</p>
+        <p style="margin:0 0 12px;">New partner enquiry from ${escapeHtml(name)} (${escapeHtml(email)}).</p>
         <p style="margin:0 0 12px;">Organisation: ${escapeHtml(organisation || '—')}</p>
         <p style="margin:0;">Type: ${escapeHtml(collaborationType)}</p>
       `,
     }),
+  });
+
+  return { sent: true };
+}
+
+/**
+ * Experience launch notification. Requires EXPERIENCES_SEND_EMAILS=true and
+ * an explicit admin approve+send flow. Never treat a booking click as a sale.
+ */
+export async function sendExperienceLaunchEmail({
+  email,
+  firstName,
+  experienceTitle,
+  experienceUrl,
+  startsLabel,
+  venue,
+  subject,
+}) {
+  const resolvedSubject =
+    subject || `${experienceTitle} is open for booking`;
+
+  const bodyHtml = `
+    <p style="margin:0 0 12px;">Hi ${escapeHtml(firstName)},</p>
+    <p style="margin:0 0 12px;">A Newcastle Digest Experience you expressed interest in is now bookable.</p>
+    <p style="margin:0 0 12px;"><strong>${escapeHtml(experienceTitle)}</strong></p>
+    ${startsLabel ? `<p style="margin:0 0 8px;">When: ${escapeHtml(startsLabel)}</p>` : ''}
+    ${venue ? `<p style="margin:0 0 12px;">Where: ${escapeHtml(venue)}</p>` : ''}
+    <p style="margin:0 0 12px;">Tickets are sold through our external ticketing partner. This email is not a ticket.</p>
+    ${ctaButton(experienceUrl, 'View experience')}
+  `;
+
+  const html = brandShell({
+    title: resolvedSubject,
+    preview: resolvedSubject,
+    bodyHtml,
+  });
+
+  if (!isEmailSendEnabled()) {
+    return { sent: false };
+  }
+
+  await getResend().emails.send({
+    from: fromAddress(),
+    to: email,
+    subject: resolvedSubject,
+    html,
   });
 
   return { sent: true };

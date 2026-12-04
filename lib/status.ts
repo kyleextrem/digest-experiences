@@ -24,14 +24,14 @@ export function statusLabel(status: IdeaStatus): string {
 export function popularityLabel(signal: PopularitySignal | undefined): string {
   switch (signal) {
     case 'high':
-      return 'High interest';
+      return 'Lots of interest';
     case 'growing':
-      return 'Growing interest';
+      return 'Interest building';
     case 'early':
-      return 'Early interest';
+      return 'People are interested';
     case 'new':
     case undefined:
-      return 'Open for interest';
+      return 'New idea';
     default: {
       const _exhaustive: never = signal;
       return _exhaustive;

@@ -2,15 +2,16 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { submitPartnerEnquiry } from '../lib/api';
 import { trackEvent } from '../lib/analytics';
+import DocumentMeta from '../components/DocumentMeta';
 
 const COLLAB_TYPES = [
-  { value: 'host', label: 'I host or run local activities' },
+  { value: 'host', label: 'Deliver a collaborative experience' },
+  { value: 'sponsor', label: 'Sponsor an experience' },
+  { value: 'idea', label: 'Suggest an experience concept' },
   { value: 'instructor', label: 'Instructor, coach or workshop host' },
   { value: 'venue', label: 'Restaurant, bar or venue' },
   { value: 'club', label: 'Sports club or activity organiser' },
-  { value: 'sponsor', label: 'Sponsorship or support' },
-  { value: 'idea', label: 'I have an idea for a new experience' },
-  { value: 'other', label: 'Something else' },
+  { value: 'other', label: 'Other commercial partnership' },
 ] as const;
 
 const Partner: React.FC = () => {
@@ -39,7 +40,10 @@ const Partner: React.FC = () => {
       });
       setStatus('success');
       setFeedback(result.message);
-      trackEvent('partner_submit', { collaborationType });
+      trackEvent(
+        collaborationType === 'sponsor' ? 'sponsorship_enquiry' : 'partner_submit',
+        { collaborationType }
+      );
       setName('');
       setEmail('');
       setOrganisation('');
@@ -53,25 +57,106 @@ const Partner: React.FC = () => {
 
   return (
     <div className="pb-28">
-      <section className="px-5 sm:px-6 pt-4 md:pt-8 pb-12">
-        <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-16">
-          <div className="lg:col-span-5 space-y-6">
-            <p className="section-kicker">Partner</p>
-            <h1 className="font-display text-5xl md:text-6xl text-brand-night tracking-tight leading-[1.02]">
-              Run something with us.
-            </h1>
-            <div className="space-y-4 text-brand-mute text-lg leading-relaxed">
-              <p>
-                Newcastle Digest already reaches thousands of locals through the newsletter and Instagram. We
-                have put on Dinner Club, trivia and Pilates — and we are looking for people to help do more.
-              </p>
-              <p>
-                If you host activities, teach something, run a venue or have an idea, tell us. We can promote,
-                fill seats and co-host. We will not promise guaranteed turnout or a fixed revenue split — we
-                will be straight about what we can offer.
-              </p>
-            </div>
+      <DocumentMeta
+        title="Partner with Newcastle Digest Experiences"
+        description="You've got the experience. We've got the community. Partner with Newcastle Digest to create curated local experiences."
+        canonicalPath="/partner"
+      />
+
+      <section className="px-5 sm:px-6 pt-4 md:pt-8 pb-12 border-b border-brand-line">
+        <div className="max-w-3xl space-y-5">
+          <p className="section-kicker">Partner</p>
+          <h1 className="font-display text-5xl md:text-6xl text-brand-night tracking-tight leading-[1.02]">
+            You've got the experience. We've got the community.
+          </h1>
+          <p className="text-lg text-brand-mute leading-relaxed">
+            We partner with local businesses to create memorable experiences for Newcastle locals. From
+            creative workshops and behind-the-scenes tours to food, fitness and everything in between.
+          </p>
+        </div>
+      </section>
+
+      <section className="px-5 sm:px-6 py-14 md:py-20 border-b border-brand-line">
+        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-10">
+          <div className="space-y-3">
+            <p className="section-kicker">Audience</p>
+            <h2 className="font-display text-3xl text-brand-night tracking-tight">
+              Newcastle Digest reaches locals who show up.
+            </h2>
+            <ul className="space-y-2 text-brand-mute text-lg">
+              <li>7,500+ newsletter subscribers</li>
+              <li>8,000+ Instagram followers</li>
+            </ul>
+          </div>
+          <div className="space-y-4">
+            <p className="section-kicker">How it works</p>
+            <ol className="space-y-4 text-brand-mute leading-relaxed">
+              <li>
+                <span className="font-semibold text-brand-night">1. Create the experience together.</span>{' '}
+                We shape a session that fits your craft and our community.
+              </li>
+              <li>
+                <span className="font-semibold text-brand-night">2. We bring the audience.</span> Newcastle
+                Digest promotes the activity through our channels.
+              </li>
+              <li>
+                <span className="font-semibold text-brand-night">3. You deliver.</span> You run the agreed
+                experience; tickets stay on Humanitix or your approved booking link.
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section className="px-5 sm:px-6 py-14 border-b border-brand-line">
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-10">
+          <div className="lg:col-span-5 space-y-4">
+            <h2 className="font-display text-3xl text-brand-night tracking-tight">
+              Who this is for
+            </h2>
+            <p className="text-brand-mute leading-relaxed">
+              Coffee roasters, pottery studios, candle makers, florists, cooking schools, bakeries,
+              fitness and wellness businesses, and local creative studios — plus other experience
+              providers with something worth sharing.
+            </p>
             <p className="text-sm text-brand-mute">
+              We do not list unconfirmed businesses as existing partners.
+            </p>
+          </div>
+          <div className="lg:col-span-7 space-y-4">
+            <h2 className="font-display text-3xl text-brand-night tracking-tight">
+              Event sponsorship
+            </h2>
+            <p className="text-brand-mute leading-relaxed">
+              Businesses can also financially support experiences through presenting or supporting
+              sponsorship, product sampling, digital promotion, or agreed brand recognition. Arrangements
+              depend on the experience and commercial agreement — we do not publish fixed sponsorship
+              prices here.
+            </p>
+            <p className="text-sm text-brand-mute">
+              Broader advertising opportunities live on the main Digest site:{' '}
+              <a
+                href="https://www.newcastledigest.com/work?product=experiences-collaboration"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-brand-tide font-semibold editorial-link"
+              >
+                newcastledigest.com/work
+              </a>
+              .
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="px-5 sm:px-6 py-14 md:py-20">
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-16">
+          <div className="lg:col-span-5 space-y-4">
+            <p className="section-kicker">Enquiry</p>
+            <h2 className="font-display text-4xl text-brand-night tracking-tight">
+              Tell us what you have in mind.
+            </h2>
+            <p className="text-brand-mute leading-relaxed">
               Prefer email?{' '}
               <a href="mailto:events@newcastledigest.com" className="text-brand-tide font-semibold underline">
                 events@newcastledigest.com
@@ -92,7 +177,7 @@ const Partner: React.FC = () => {
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <div className="grid md:grid-cols-2 gap-4">
                     <label className="block space-y-2">
-                      <span className="label-caps">Name</span>
+                      <span className="label-caps">Contact name</span>
                       <input required value={name} onChange={(e) => setName(e.target.value)} className="field-input" />
                     </label>
                     <label className="block space-y-2">
@@ -107,7 +192,7 @@ const Partner: React.FC = () => {
                     </label>
                   </div>
                   <label className="block space-y-2">
-                    <span className="label-caps">Business / organisation (optional)</span>
+                    <span className="label-caps">Business name</span>
                     <input
                       value={organisation}
                       onChange={(e) => setOrganisation(e.target.value)}
@@ -115,7 +200,7 @@ const Partner: React.FC = () => {
                     />
                   </label>
                   <label className="block space-y-2">
-                    <span className="label-caps">Type of collaboration</span>
+                    <span className="label-caps">Type of partnership</span>
                     <select
                       value={collaborationType}
                       onChange={(e) => setCollaborationType(e.target.value as typeof collaborationType)}
@@ -129,7 +214,7 @@ const Partner: React.FC = () => {
                     </select>
                   </label>
                   <label className="block space-y-2">
-                    <span className="label-caps">Your idea or existing activity</span>
+                    <span className="label-caps">Proposed experience or notes</span>
                     <textarea
                       required
                       rows={5}
@@ -139,12 +224,12 @@ const Partner: React.FC = () => {
                     />
                   </label>
                   <label className="block space-y-2">
-                    <span className="label-caps">Relevant links (optional)</span>
+                    <span className="label-caps">Website or social (optional)</span>
                     <input
                       value={links}
                       onChange={(e) => setLinks(e.target.value)}
                       className="field-input"
-                      placeholder="Website, Instagram, ticket page…"
+                      placeholder="Website, Instagram…"
                     />
                   </label>
                   <label className="hidden" aria-hidden="true">

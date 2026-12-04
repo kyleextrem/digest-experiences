@@ -25,6 +25,11 @@ export const PAST_RECAPS: PastExperienceRecap[] = [
     },
     gallery: [
       {
+        src: '/past/garage-girls-modus.jpg',
+        alt: 'The Garage Girls plus Lucy',
+        caption: 'The Garage Girls plus Lucy',
+      },
+      {
         src: '/venue/venue-interior.png',
         alt: 'Interior of Parry St Garage during Dinner Club',
       },
@@ -50,7 +55,7 @@ export const PAST_RECAPS: PastExperienceRecap[] = [
     },
     relatedSlugs: ['newcastle-digest-trivia-night', 'beachside-pilates'],
     approvalNotes: [
-      'Garage Girls story included without naming individuals. Group photo supplied for Trivia Night recap — do not add names without confirmation.',
+      'Garage Girls plus Lucy group photo on Dinner Club recap. Do not add further names without confirmation.',
     ],
   },
   {
@@ -103,13 +108,6 @@ export const PAST_RECAPS: PastExperienceRecap[] = [
       alt: 'Interior of Modus Merewether on trivia night',
       caption: 'Modus Merewether',
     },
-    gallery: [
-      {
-        src: '/past/garage-girls-modus.jpg',
-        alt: 'The Garage Girls plus Lucy at Newcastle Digest Trivia Night',
-        caption: 'The Garage Girls plus Lucy — back again after Dinner Club',
-      },
-    ],
     body: [
       'On 30 July 2026 we hosted trivia at Modus Merewether. Around 35 people turned up for a mix of Newcastle-related questions and general knowledge, with prizes on the line.',
       'It was a straightforward community night — tables, questions, a bit of friendly competition, and a room that felt easy to walk into alone.',

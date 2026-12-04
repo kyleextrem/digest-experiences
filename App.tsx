@@ -5,6 +5,7 @@ import ScrollToTop from './components/ScrollToTop';
 import Home from './pages/Home';
 import Dinners from './pages/Dinners';
 import Events from './pages/Events';
+import ExperienceDetail from './pages/ExperienceDetail';
 import Explore from './pages/Explore';
 import Past from './pages/Past';
 import PastRecap from './pages/PastRecap';
@@ -37,6 +38,7 @@ const App: React.FC = () => {
           <Route path="/dinners" element={<Dinners />} />
           <Route path="/dinner-club/april-9" element={<DinnerClubApril9 />} />
           <Route path="/events" element={<Events />} />
+          <Route path="/experiences/:slug" element={<ExperienceDetail />} />
           <Route path="/faq" element={<FAQ />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/privacy" element={<Privacy />} />

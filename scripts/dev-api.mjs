@@ -21,6 +21,7 @@ loadEnvFile(path.join(root, '.env'));
 const routeMap = [
   ['/api/experiences/ideas', 'api/experiences/ideas.js'],
   ['/api/experiences/past', 'api/experiences/past.js'],
+  ['/api/experiences/confirmed', 'api/experiences/confirmed.js'],
   ['/api/experiences/register', 'api/experiences/register.js'],
   ['/api/experiences/confirm', 'api/experiences/confirm.js'],
   ['/api/experiences/manage', 'api/experiences/manage.js'],
@@ -32,6 +33,8 @@ const routeMap = [
   ['/api/admin/suggestions', 'api/admin/suggestions.js'],
   ['/api/admin/enquiries', 'api/admin/enquiries.js'],
   ['/api/admin/confirmed', 'api/admin/confirmed.js'],
+  ['/api/admin/partners', 'api/admin/partners.js'],
+  ['/api/admin/notify-launch', 'api/admin/notify-launch.js'],
   ['/api/admin/past', 'api/admin/past.js'],
 ];
 

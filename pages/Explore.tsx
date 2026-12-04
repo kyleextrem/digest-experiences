@@ -1,14 +1,17 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import IdeaCard from '../components/experiences/IdeaCard';
 import SelectionTray from '../components/experiences/SelectionTray';
 import InterestRegisterForm from '../components/experiences/InterestRegisterForm';
 import SuggestionForm from '../components/experiences/SuggestionForm';
-import { fetchIdeas } from '../lib/api';
+import { fetchConfirmedExperiences, fetchIdeas } from '../lib/api';
 import { FALLBACK_IDEAS } from '../lib/fallbackContent';
-import type { ExperienceIdea } from '../lib/types';
+import { canShowBookingCta, formatSydneyDateTime } from '../lib/experienceStatus';
+import type { ConfirmedExperience, ExperienceIdea } from '../lib/types';
 
 const Explore: React.FC = () => {
   const [ideas, setIdeas] = useState<ExperienceIdea[]>([]);
+  const [upcoming, setUpcoming] = useState<ConfirmedExperience[]>([]);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [loading, setLoading] = useState(true);
@@ -19,14 +22,19 @@ const Explore: React.FC = () => {
     let cancelled = false;
     (async () => {
       try {
-        const data = await fetchIdeas();
+        const [data, confirmed] = await Promise.all([
+          fetchIdeas(),
+          fetchConfirmedExperiences('upcoming').catch(() => ({ experiences: [] as ConfirmedExperience[] })),
+        ]);
         if (!cancelled) {
           setIdeas(data.ideas);
+          setUpcoming(confirmed.experiences);
           setUsingFallback(false);
         }
       } catch {
         if (!cancelled) {
           setIdeas(FALLBACK_IDEAS);
+          setUpcoming([]);
           setUsingFallback(true);
         }
       } finally {
@@ -74,11 +82,12 @@ const Explore: React.FC = () => {
         <div className="max-w-3xl">
           <p className="section-kicker mb-4">Explore</p>
           <h1 className="font-display text-5xl md:text-6xl text-brand-night tracking-tight leading-[1.02] mb-5">
-            What should we do next?
+            What would you love to experience in Newcastle?
           </h1>
           <p className="text-lg text-brand-mute leading-relaxed max-w-2xl">
-            These are ideas we are considering — not a locked calendar. Pick the ones you would turn up for,
-            then join the list.
+            These are ideas we are considering — coffee, creative workshops, cooking and more. Register
+            interest (this is not a ticket). When a real dated session is confirmed later, the waitlist stays
+            open for future ones.
           </p>
         </div>
       </section>
@@ -123,15 +132,44 @@ const Explore: React.FC = () => {
             </div>
 
             <div className="grid sm:grid-cols-2 gap-4 md:gap-5 mb-16">
-              {filteredIdeas.map((idea, index) => (
-                <IdeaCard
-                  key={idea.id}
-                  idea={idea}
-                  selected={selectedIds.includes(idea.id)}
-                  onToggle={toggleIdea}
-                  featured={activeCategory === 'all' && index === 0}
-                />
-              ))}
+              {filteredIdeas.map((idea, index) => {
+                const related = upcoming.filter((experience) => experience.idea_id === idea.id);
+                return (
+                  <div key={idea.id} className="space-y-3">
+                    <IdeaCard
+                      idea={idea}
+                      selected={selectedIds.includes(idea.id)}
+                      onToggle={toggleIdea}
+                      featured={activeCategory === 'all' && index === 0}
+                    />
+                    {related.map((experience) => (
+                      <div
+                        key={experience.id}
+                        className="border border-brand-tide/30 bg-brand-mist/40 px-4 py-3 text-sm flex flex-wrap items-center justify-between gap-3"
+                      >
+                        <div>
+                          <p className="font-semibold text-brand-night">
+                            {canShowBookingCta(experience.status) ? 'Bookable now' : 'Related session'}
+                            : {experience.title}
+                          </p>
+                          <p className="text-brand-mute">
+                            {formatSydneyDateTime(experience.starts_at, {
+                              day: 'numeric',
+                              month: 'long',
+                            }) || 'Date TBC'}
+                          </p>
+                        </div>
+                        <Link
+                          to={`/experiences/${experience.slug}`}
+                          className="text-brand-tide font-semibold editorial-link"
+                        >
+                          View session
+                        </Link>
+                      </div>
+                    ))}
+                  </div>
+                );
+              })}
             </div>
 
             {filteredIdeas.length === 0 ? (
