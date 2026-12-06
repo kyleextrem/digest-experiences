@@ -214,7 +214,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 
             <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between gap-4 text-sm text-white/45">
               <span>&copy; {new Date().getFullYear()} Newcastle Digest Experiences</span>
-              <a href="https://digeststudio.com" target="_blank" rel="noopener noreferrer" className="hover:text-white/80">
+              <a href="https://digeststudio.com.au" target="_blank" rel="noopener noreferrer" className="hover:text-white/80">
                 Built by Digest Studio
               </a>
             </div>
